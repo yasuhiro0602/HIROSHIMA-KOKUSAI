@@ -1,0 +1,14 @@
+広島国際 TestFlight用 push 1行ブロック（初回パッケージ・2026-12-27）
+康裕のPCの PowerShell に下の1行をそのまま貼るだけ。
+
+前提：
+- hiroshima-kokusai-native-first-20261227.zip を Downloads に置くこと。
+- gh（GitHub CLI）にログイン済みであること（未ログインなら先に gh auth login）。
+- このブロックの仕事は push のみ：展開 → git init → yasuhiro0602/HIROSHIMA-KOKUSAI へ push。
+- GitHub Secrets 7件の登録が別途必要（未登録だと workflow は署名で失敗する）。
+  Secrets 登録後に GitHub の Actions タブ →「iOS release (signed IPA)」→ Run workflow
+  （branch: main）を新規実行すること。Re-run は使わない。
+- 途中で失敗したらその場で止まり、失敗したステップ名が表示される。
+  最後に「HIROSHIMA-KOKUSAI ALL SUCCESS」が出たら push 成功。
+
+$ErrorActionPreference="Stop"; $zip="$env:USERPROFILE\Downloads\hiroshima-kokusai-native-first-20261227.zip"; if(!(Test-Path $zip)){throw "package zip not in Downloads"}; $dir="$env:USERPROFILE\hiroshima-kokusai-push"; if(Test-Path $dir){throw "folder exists: $dir"}; Expand-Archive $zip -DestinationPath $dir; if($LASTEXITCODE){throw "expand failed"}; cd $dir; if(!(Test-Path .git)){git init -b main | Out-Null; if($LASTEXITCODE){throw "git init failed"}}; git remote remove origin 2>$null; git remote add origin https://github.com/yasuhiro0602/HIROSHIMA-KOKUSAI.git; if($LASTEXITCODE){throw "remote add failed"}; git add -A; if($LASTEXITCODE){throw "git add failed"}; git commit -m "Hiroshima Kokusai first package (Sophia backend port, real Firebase config)"; if($LASTEXITCODE){throw "commit failed"}; git push -u origin main; if($LASTEXITCODE){throw "push failed"}; "HIROSHIMA-KOKUSAI ALL SUCCESS"
