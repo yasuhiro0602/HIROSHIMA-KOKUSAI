@@ -3916,34 +3916,6 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
 })();
 </script>
 <style id="drawer-vscroll-fix">.drawer{ overflow-y:auto; touch-action:pan-y; }</style>
-<style id="ical-style">
-.ical-card{ margin:10px 2px 12px; border:1px solid #e7e1ea; border-radius:14px; background:var(--card,#fff); overflow:hidden; }
-.ical-head{ display:flex; align-items:center; gap:8px; width:100%; padding:12px 14px; background:none; border:none; font:inherit; font-size:13.5px; font-weight:700; color:var(--app-ink,#333); cursor:pointer; text-align:left; }
-.ical-chev{ transition:transform .2s; color:#999; margin-left:auto; }
-.ical-head.open .ical-chev{ transform:rotate(90deg); }
-.ical-body{ padding:0 14px 14px; }
-.ical-desc{ font-size:12px; line-height:1.7; color:#666; margin:0 0 8px; }
-.ical-steps{ font-size:12px; line-height:1.7; color:#666; margin:0 0 10px; padding-left:18px; }
-.ical-steps a{ color:var(--claret,#7a1f2b); font-weight:700; }
-#ical-url{ width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #ddd; border-radius:10px; font-size:12.5px; font-family:inherit; }
-.ical-btns{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
-.ical-btn{ padding:9px 14px; border-radius:999px; border:1px solid #ddd; background:#fff; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--app-ink,#333); }
-.ical-btn.main{ background:var(--claret,#7a1f2b); border-color:transparent; color:#fff; }
-.ical-btn.danger{ color:#c0392b; }
-.ical-msg{ font-size:12px; line-height:1.6; color:#b3261e; margin:8px 0 0; }
-.ical-msg:empty{ display:none; }
-.tk2-ical-badge{ display:inline-block; font-size:10px; font-weight:700; line-height:1.5; color:#fff; background:#2e7d5b; border-radius:6px; padding:0 6px; margin-left:6px; vertical-align:2px; white-space:nowrap; }
-.ical-getbtn{ display:inline-block; margin:0 0 10px; padding:9px 14px; border:1px solid var(--claret,#7a1f2b); border-radius:999px; color:var(--claret,#7a1f2b); font-size:12.5px; font-weight:700; text-decoration:none; }
-.ical-linked{ display:none; }
-.ical-card.linked .ical-linked{ display:block; }
-.ical-card.linked .ical-unlinked{ display:none; }
-.ical-btns.small{ margin-top:8px; }
-.ical-btns.small .ical-btn{ padding:6px 12px; font-size:12px; }
-.ical-help{ margin-top:10px; }
-.ical-help summary{ font-size:12px; font-weight:700; color:#888; cursor:pointer; padding:2px 0; }
-.ical-help .ical-steps{ margin-top:8px; }
-.ical-note{ font-size:12px; line-height:1.7; color:#666; margin:0; }
-</style>
 <style id="hiu-style">
 #rev-gate{display:none !important}
 .hiu-ftoggle{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;font-family:inherit;font-size:13px;font-weight:700;color:var(--app-ink);cursor:pointer;padding:6px 2px;text-align:left}
@@ -5431,30 +5403,6 @@ window.__hearingAvg = function(){ return null; };
             <div class="tk2-head"><div style="flex:1"></div><span class="tk2-count" id="task-open-count"></span></div>
             <p class="task-today" id="task-today"></p>
             <p class="task-sort-hint" id="task-sort-hint" hidden></p>
-                        <div class="ical-card" id="ical-card">
-              <button type="button" class="ical-head" id="ical-toggle" aria-expanded="false">カレンダー連携<span class="ical-chev" aria-hidden="true">›</span></button>
-              <div class="ical-body" id="ical-body" hidden>
-                <div class="ical-unlinked">
-                  <p class="ical-desc">カレンダーの公開URL（iCal）を貼ると、課題の締切が自動で取り込まれます。</p>
-                  <p class="ical-note">広島国際の学内システムがiCal形式の公開URLを発行するかは、公式には確認できていません。</p>
-                  <input type="url" id="ical-url" placeholder="https://www.hirokoku-u.ac.jp/" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="カレンダーエクスポートURL" />
-                  <div class="ical-btns">
-                    <button type="button" class="ical-btn main" id="ical-save">保存して取り込む</button>
-                  </div>
-                </div>
-                <div class="ical-linked">
-                  <div class="ical-btns small">
-                    <button type="button" class="ical-btn danger" id="ical-remove" hidden>連携を解除</button>
-                  </div>
-                </div>
-                <p class="ical-msg" id="ical-msg" aria-live="polite"></p>
-                <details class="ical-help">
-                  <summary>やり方・注意を見る</summary>
-                  <ol class="ical-steps"><li>お使いのシステムにカレンダー公開（iCal）機能がある場合は、そのURLを貼り付けてください。</li></ol>
-                  <p class="ical-note">IDやパスワードは不要です。URLはこの端末の中だけに保存され、サーバーには送られません。手入力の課題はそのまま残ります。</p>
-                </details>
-              </div>
-            </div>
                         <style id="trem-style">
 .trem-card{ margin:0 2px 10px; border:1px solid #e7e1ea; border-radius:14px; background:var(--card,#fff); padding:7px 12px; }
 .trem-row{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--app-ink,#333); min-height:34px; }
@@ -5487,7 +5435,7 @@ window.__hearingAvg = function(){ return null; };
             </div>
             <div class="acard" id="friend-list-card">
               <h3>友だち</h3>
-              <p class="cand-none">友だちと時間割の共有はまだ未対応です（ログインがありません）。</p>
+              <p class="cand-none">まだ友だちがいません。「友だちを追加」から @ID で検索して追加できます。</p>
             </div>
             
           </div>
@@ -5511,33 +5459,17 @@ window.__hearingAvg = function(){ return null; };
               </div>
               <div class="map-frame" id="tabmap-frame-y">
                 <div class="map-stage" id="tabmap-stage">
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                </div>
+                  <img src="map-higashihiroshima.jpg" alt="広島国際大学 東広島キャンパス マップ（大学公式のキャンパスマップ画像そのもの）。選んだ建物・設備のある建物に枠が表示されます">
+                  <div class="map-hl" data-bldg="h1" style="left:37.4%;top:60.8%;width:12.4%;height:16.5%"></div>
+                  <div class="map-hl" data-bldg="h2" style="left:59.6%;top:56.9%;width:7.5%;height:10.6%"></div>
+                  <div class="map-hl" data-bldg="h3" style="left:64.0%;top:43.2%;width:6.7%;height:10.3%"></div>
+                  <div class="map-hl" data-bldg="kodo" style="left:53.5%;top:50.5%;width:6.3%;height:11.0%"></div>
+                  <div class="map-hl" data-bldg="gym" style="left:32.0%;top:56.6%;width:7.0%;height:9.9%"></div>
+                  <div class="map-hl" data-bldg="awc" style="left:40.8%;top:49.8%;width:12.4%;height:10.2%"></div>
+                  <div class="map-hl" data-bldg="dorm" style="left:70.0%;top:25.5%;width:19.8%;height:17.7%"></div>
+                  <div class="map-hl" data-bldg="club" style="left:63.9%;top:27.1%;width:5.9%;height:7.7%"></div>
+                  <div class="map-hl" data-bldg="field" style="left:28.5%;top:17.8%;width:16.2%;height:25.0%"></div>
+                  </div>
                 <button type="button" class="map-zoom-btn" id="tabmap-zoom-open">⤢ 拡大表示</button>
               </div>
               
@@ -5549,7 +5481,7 @@ window.__hearingAvg = function(){ return null; };
                 </div>
                 <p class="src-note" id="tabmap-me-legend" hidden></p>
                 
-              <p class="src-note" style="margin:8px 2px;line-height:1.8">建物マップの公式ページを特定できず、複製禁止条項もあるため、公式画像の取り込みも模式図もしていません。窓口の場所と公式リンクだけを出しています。<br><a href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener">東広島キャンパス アクセス（公式）</a>／<a href="https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html" target="_blank" rel="noopener">窓口業務取り扱い（公式）</a></p><div class="finder-card">
+              <p class="src-note" style="margin:8px 2px;line-height:1.8">このマップは、大学公式の<b>キャンパスマップ</b>（広島国際大学 健康スポーツ学部サイト掲載）の<b>画像そのもの</b>を使用しています（描き直しではありません）。出典：<a href="https://www.hirokoku-u.ac.jp/health_sports/campus/" target="_blank" rel="noopener">キャンパス（公式）</a>／<a href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener">東広島キャンパス アクセス（公式）</a>。授業詳細から開くマップと同じ画像・同じ建物座標を使っています。</p><div class="finder-card">
               <button type="button" class="tabmap-toggle" data-tabmap-toggle aria-expanded="false" aria-controls="tabmap-bldgs-wrap"><span class="tt-title">建物から探す</span><span class="tt-end"><span class="tt-icon" aria-hidden="true">＋</span></span></button>
               <div class="tabmap-collapse" id="tabmap-bldgs-wrap"><div class="tabmap-collapse-in"><div class="map-others" id="tabmap-bldgs"></div></div></div>
               <button type="button" class="tabmap-toggle" data-tabmap-toggle aria-expanded="false" aria-controls="tabmap-facs-wrap"><span class="tt-title">設備から探す</span><span class="tt-end"><span class="tt-icon" aria-hidden="true">＋</span></span></button>
@@ -5561,18 +5493,44 @@ window.__hearingAvg = function(){ return null; };
             <div id="tabmap-pane-mejiro" hidden>
               <div class="map-frame">
                 <div class="map-stage" id="tabmap-stage-mejiro">
-                  
-                  
-                  
-                </div>
+                    <img src="map-kure.jpg" alt="広島国際大学 呉キャンパス マップ（大学公式のキャンパスマップ画像そのもの）。選んだ建物・設備のある建物に枠が表示されます">
+                    <div class="map-hl" data-bldg="k1" data-mbldg="k1" style="left:34.0%;top:28.0%;width:25.0%;height:29.5%"></div>
+                    <div class="map-hl" data-bldg="k2" data-mbldg="k2" style="left:55.8%;top:12.7%;width:17.2%;height:23.3%"></div>
+                    <div class="map-hl" data-bldg="k3" data-mbldg="k3" style="left:40.9%;top:15.9%;width:14.2%;height:12.6%"></div>
+                    <div class="map-hl" data-bldg="k5" data-mbldg="k5" style="left:23.2%;top:36.5%;width:9.5%;height:17.3%"></div>
+                    <div class="map-hl" data-bldg="k6" data-mbldg="k6" style="left:10.9%;top:20.4%;width:12.6%;height:43.4%"></div>
+                    <div class="map-hl" data-bldg="k7" data-mbldg="k7" style="left:29.5%;top:25.5%;width:7.0%;height:10.5%"></div>
+                    <div class="map-hl" data-bldg="gym" data-mbldg="gym" style="left:72.0%;top:42.8%;width:19.0%;height:19.4%"></div>
+                    <div class="map-hl" data-bldg="club" data-mbldg="club" style="left:60.3%;top:59.9%;width:14.4%;height:14.6%"></div>
+                    <div class="map-hl" data-bldg="dorm" data-mbldg="dorm" style="left:73.5%;top:21.0%;width:13.7%;height:21.5%"></div>
+                    <div class="map-hl" data-bldg="yakuso" data-mbldg="yakuso" style="left:2.8%;top:54.5%;width:8.2%;height:13.0%"></div>
+                  </div>
                 <button type="button" class="map-zoom-btn" id="tabmap-zoom-open-mejiro">⤢ 拡大表示</button>
               </div>
-              <div class="map-others-h">建物</div>
+              <div class="map-others-h">建物から探す</div>
               <div class="map-others" id="tabmap-mejiro-bldgs">
-                <button type="button" data-tmbldg-btn="m1">1号館</button>
-                <button type="button" data-tmbldg-btn="m2">2号館</button>
+                <button type="button" data-tmbldg-btn="k1">1号館</button>
+                <button type="button" data-tmbldg-btn="k2">2号館</button>
+                <button type="button" data-tmbldg-btn="k3">3号館</button>
+                <button type="button" data-tmbldg-btn="k5">5号館</button>
+                <button type="button" data-tmbldg-btn="k6">6号館</button>
+                <button type="button" data-tmbldg-btn="k7">7号館</button>
+                <button type="button" data-tmbldg-btn="gym">体育館</button>
+                <button type="button" data-tmbldg-btn="club">クラブハウス</button>
+                <button type="button" data-tmbldg-btn="dorm">学生寮</button>
+                <button type="button" data-tmbldg-btn="yakuso">薬草園</button>
               </div>
-              <p class="map-mejiro-status" id="tabmap-mejiro-status">キャンパスと窓口の場所を出しています。建物マップは公式ページを特定できていないため入れていません。</p>
+              <div class="map-others-h">設備から探す</div>
+              <div class="map-others" id="tabmap-mejiro-facs">
+                <button type="button" data-tmfac-btn="保健室（呉）">保健室</button>
+                <button type="button" data-tmfac-btn="教務係・学生係（呉）">教務係・学生係</button>
+                <button type="button" data-tmfac-btn="図書館・呉分館">図書館・呉分館</button>
+                <button type="button" data-tmfac-btn="食堂（呉）">食堂</button>
+                <button type="button" data-tmfac-btn="陽だまりレストラン">陽だまりレストラン</button>
+                <button type="button" data-tmfac-btn="AED（呉）">AED</button>
+              </div>
+              <p class="map-mejiro-status" id="tabmap-mejiro-status">建物や設備を選ぶと、マップ上で場所に枠が表示されます。</p>
+              <p class="src-note" style="margin:8px 2px;line-height:1.8">このマップは、大学公式の<b>キャンパスマップ</b>（広島国際大学 薬学部サイト掲載）の<b>画像そのもの</b>を使用しています（描き直しではありません）。出典：<a href="https://www.hirokoku-u.ac.jp/pharm/campus/" target="_blank" rel="noopener">キャンパス（公式）</a>／<a href="https://www.hirokoku-u.ac.jp/access/kure.html" target="_blank" rel="noopener">呉キャンパス アクセス（公式）</a>。授業詳細から開くマップと同じ画像・同じ建物座標を使っています。</p>
               
               
             </div>
@@ -5787,7 +5745,7 @@ window.__hearingAvg = function(){ return null; };
               <div class="ttl">窓口・施設のリンク</div>
               <span style="width:40px"></span>
             </div>
-            <div class="screen"><div class="acard"><h3>学内システムと公式ページ</h3><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/studies/timetable.html" target="_blank" rel="noopener"><span><b>授業について</b> ― 2026年度授業時間割・休講・補講・授業時間<br /><span class="sys-memo">正式な時間割と変更はここが正本です</span></span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/course/rule.html" target="_blank" rel="noopener"><span><b>規定・教育課程・シラバス</b> ― 学部別履修規定と電子シラバスの入口<br /><span class="sys-memo">科目詳細から公式詳細へ直接開けます</span></span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/assets/files/pdf/gyoujiyotei_2026.pdf?2026" target="_blank" rel="noopener"><span><b>2026年度 行事予定表</b> ― 授業回数・振替・集中講義</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html" target="_blank" rel="noopener"><span><b>窓口業務取り扱い</b> ― 教務係・学生係（東広島2号館2階／呉1号館1階）</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/clinic/consultation.html" target="_blank" rel="noopener"><span><b>学生相談室</b> ― 両キャンパス。月〜土9:00〜17:00（土曜は月1回）</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/clinic/health/" target="_blank" rel="noopener"><span><b>保健室</b> ― 両キャンパス</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener"><span><b>東広島キャンパス アクセス</b> ― 広島県東広島市黒瀬学園台555-36</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="http://www.hirokoku-u.ac.jp/assets/files/2026_Univ_daiya.pdf" target="_blank" rel="noopener"><span><b>キャンパスバス運行ダイヤ</b> ― 東広島⇔呉</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="http://www.hirokoku-u.ac.jp/contact/index.html" target="_blank" rel="noopener"><span><b>お問い合わせ</b> ― キャンパス別の事務組織</span><span class="sys-chev" aria-hidden="true">↗</span></a><p class="src-note" style="margin-top:10px">授業支援システム（LMS）の入口は公式の公開ページで確認できていないため、ここには入れていません。大学の案内から開いてください。図書館・キャリア支援・呉キャンパスのアクセスの個別ページも特定できていないため、推測のリンクは置いていません。</p></div></div></div><!-- ============ 相談窓口ルーター（14時提案2） ============ -->
+            <div class="screen"><div class="acard"><h3>学内システムと公式ページ</h3><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/studies/timetable.html" target="_blank" rel="noopener"><span><b>授業について</b> ― 2026年度授業時間割・休講・補講・授業時間<br /><span class="sys-memo">正式な時間割と変更はここが正本です</span></span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/course/rule.html" target="_blank" rel="noopener"><span><b>規定・教育課程・シラバス</b> ― 学部別履修規定と電子シラバスの入口<br /><span class="sys-memo">科目詳細から公式詳細へ直接開けます</span></span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/assets/files/pdf/gyoujiyotei_2026.pdf?2026" target="_blank" rel="noopener"><span><b>2026年度 行事予定表</b> ― 授業回数・振替・集中講義</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html" target="_blank" rel="noopener"><span><b>窓口業務取り扱い</b> ― 教務係・学生係（東広島2号館2階／呉1号館1階）</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/clinic/consultation.html" target="_blank" rel="noopener"><span><b>学生相談室</b> ― 両キャンパス。月〜土9:00〜17:00（土曜は月1回）</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/student/clinic/health/" target="_blank" rel="noopener"><span><b>保健室</b> ― 両キャンパス</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener"><span><b>東広島キャンパス アクセス</b> ― 広島県東広島市黒瀬学園台555-36</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="http://www.hirokoku-u.ac.jp/assets/files/2026_Univ_daiya.pdf" target="_blank" rel="noopener"><span><b>キャンパスバス運行ダイヤ</b> ― 東広島⇔呉</span><span class="sys-chev" aria-hidden="true">↗</span></a><a class="task-item sys-link" href="http://www.hirokoku-u.ac.jp/contact/index.html" target="_blank" rel="noopener"><span><b>お問い合わせ</b> ― キャンパス別の事務組織</span><span class="sys-chev" aria-hidden="true">↗</span></a><p class="src-note" style="margin-top:10px">授業支援システム（LMS）の入口は公式の公開ページで確認できていないため、ここには入れていません。大学の案内から開いてください。図書館・キャリア支援・呉キャンパスのアクセスの個別ページのリンクは置いていません。</p></div></div></div><!-- ============ 相談窓口ルーター（14時提案2） ============ -->
           <div class="sheet" id="sheet-soudan" role="dialog" aria-modal="true" aria-label="相談窓口">
             <div class="sheet-head">
               <button class="xbtn" data-close="sheet-soudan" aria-label="閉じる">✕</button>
@@ -5836,7 +5794,7 @@ window.__hearingAvg = function(){ return null; };
               <span style="width:40px"></span>
             </div>
             <div class="screen">
-<div class="acard"><h3>東広島キャンパス</h3><p>〒739-2695 広島県東広島市黒瀬学園台555-36。保健医療学部、総合リハビリテーション学部、健康スポーツ学部と、健康科学部の心理学科・医療経営学科・社会学科 社会福祉学専攻があります。教務係・学生係は2号館2階、保健室と学生相談室は1号館2階です。</p><p><a href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener">東広島キャンパス アクセス（公式）</a></p></div><div class="acard"><h3>呉キャンパス</h3><p>〒737-0112 広島県呉市広古新開5-1-1。看護学部、薬学部、医療栄養学科と、社会学科 地域創生学専攻があります。教務係・学生係は1号館1階、保健室と学生相談室は1号館2階です。社会学科は専攻でキャンパスが違うので、所属は専攻まで選んでください。</p><p>教室は「146」「3102」のような番号と室名が混在し、キャンパスで番号体系も違います。公式で体系を確認できていないため、このアプリは番号から建物や階を断定しません。建物マップの公式ページも特定できていないので、模式図は入れていません。</p><p><a href="http://www.hirokoku-u.ac.jp/assets/files/2026_Univ_daiya.pdf" target="_blank" rel="noopener">キャンパスバス運行ダイヤ（東広島⇔呉）</a>／<a href="http://www.hirokoku-u.ac.jp/contact/index.html" target="_blank" rel="noopener">お問い合わせ（公式）</a></p></div>
+<div class="acard"><h3>東広島キャンパス</h3><p>〒739-2695 広島県東広島市黒瀬学園台555-36。保健医療学部、総合リハビリテーション学部、健康スポーツ学部と、健康科学部の心理学科・医療経営学科・社会学科 社会福祉学専攻があります。教務係・学生係は2号館2階、保健室と学生相談室は1号館2階です。</p><p><a href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener">東広島キャンパス アクセス（公式）</a></p></div><div class="acard"><h3>呉キャンパス</h3><p>〒737-0112 広島県呉市広古新開5-1-1。看護学部、薬学部、医療栄養学科と、社会学科 地域創生学専攻があります。教務係・学生係は1号館1階、保健室と学生相談室は1号館2階です。社会学科は専攻でキャンパスが違うので、所属は専攻まで選んでください。</p><p>教室番号はキャンパスで体系が違います（東広島は3桁＝号館・階・番号、呉は4桁）。マップタブでは、大学公式のキャンパスマップ画像の上で建物と教室を探せます。</p><p><a href="http://www.hirokoku-u.ac.jp/assets/files/2026_Univ_daiya.pdf" target="_blank" rel="noopener">キャンパスバス運行ダイヤ（東広島⇔呉）</a>／<a href="http://www.hirokoku-u.ac.jp/contact/index.html" target="_blank" rel="noopener">お問い合わせ（公式）</a></p></div>
             </div>
           </div>          <div class="sheet" id="sheet-friend" role="dialog" aria-modal="true" aria-label="友達の時間割">
             <div class="sheet-head">
@@ -5863,10 +5821,10 @@ window.__hearingAvg = function(){ return null; };
               <div class="acard" id="add-friend-card">
                 <p>対面ではQRコードを見せ合うのが一番早く、離れている相手は @ID で検索して追加できます。</p>
                 <div class="myqr-row">
-                  <span class="qr-box"><canvas id="my-qr-mini" width="92" height="92" role="img" aria-label="QRコード（まだ未対応）"></canvas></span>
+                  <span class="qr-box"><canvas id="my-qr-mini" width="92" height="92" role="img" aria-label="自分のQRコード"></canvas></span>
                   <span class="myqr-who">
                     <span style="display:flex;align-items:center;gap:9px"><span class="avatar" id="fr-my-avatar" style="background:#A63A55;width:38px;height:38px;font-size:15px">ゲ</span><span><span class="mw-name" id="fr-my-name" style="display:block">ゲスト</span><span class="mw-id" id="fr-my-id" style="display:block">ログインすると @ID が表示されます</span></span></span>
-                    <span class="mw-note" style="display:block">友だち追加とQRコードはまだ未対応です（ログインがありません）。</span>
+                    <span class="mw-note" style="display:block">ログインすると本物のQRコードと @ID になります。表示名・@ID・アイコンはマイページのプロフィール編集で変えられます。</span>
                   </span>
                 </div>
                 <div class="add-act-row">
@@ -5937,7 +5895,7 @@ window.__hearingAvg = function(){ return null; };
                 </div>
               </div>
               <p class="share-note">相手にこの画面を見せて、「QRを読み取る」で読み取ってもらうと、あなたに友だち申請が届きます。離れている相手には @ID を伝えて、ID検索から申請してもらえます。</p>
-              <p class="src-note" style="margin-top:10px">QRコードによる友だち追加はまだ未対応です。表示名・@ID・アイコンはマイページの「プロフィールを編集」から変更でき、変えるとこのQRも連動します。</p>
+              <p class="src-note" style="margin-top:10px">ログイン中は、@ID が埋め込まれた本物のQRコードです。未ログイン時は見た目の再現（モック）で、実際に読み取れるコードではありません。表示名・@ID・アイコンはマイページの「プロフィールを編集」から変更でき、変えるとこのQRも連動します。</p>
             </div>
           </div>
 
@@ -6034,33 +5992,17 @@ window.__hearingAvg = function(){ return null; };
               </div>
               <div class="map-frame">
                 <div class="map-stage" id="map-stage">
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                </div>
+                  <img src="map-higashihiroshima.jpg" alt="広島国際大学 東広島キャンパス マップ（大学公式のキャンパスマップ画像そのもの）。選んだ建物・設備のある建物に枠が表示されます">
+                  <div class="map-hl" data-bldg="h1" style="left:37.4%;top:60.8%;width:12.4%;height:16.5%"></div>
+                  <div class="map-hl" data-bldg="h2" style="left:59.6%;top:56.9%;width:7.5%;height:10.6%"></div>
+                  <div class="map-hl" data-bldg="h3" style="left:64.0%;top:43.2%;width:6.7%;height:10.3%"></div>
+                  <div class="map-hl" data-bldg="kodo" style="left:53.5%;top:50.5%;width:6.3%;height:11.0%"></div>
+                  <div class="map-hl" data-bldg="gym" style="left:32.0%;top:56.6%;width:7.0%;height:9.9%"></div>
+                  <div class="map-hl" data-bldg="awc" style="left:40.8%;top:49.8%;width:12.4%;height:10.2%"></div>
+                  <div class="map-hl" data-bldg="dorm" style="left:70.0%;top:25.5%;width:19.8%;height:17.7%"></div>
+                  <div class="map-hl" data-bldg="club" style="left:63.9%;top:27.1%;width:5.9%;height:7.7%"></div>
+                  <div class="map-hl" data-bldg="field" style="left:28.5%;top:17.8%;width:16.2%;height:25.0%"></div>
+                    </div>
                 <button type="button" class="map-zoom-btn" id="map-zoom-open">⤢ 拡大表示</button>
               </div>
               
@@ -6077,18 +6019,34 @@ window.__hearingAvg = function(){ return null; };
                 </div>
                 <div class="map-frame">
                   <div class="map-stage" id="map-stage-mejiro">
-                    
-                    
-                    
-                  </div>
+                    <img src="map-kure.jpg" alt="広島国際大学 呉キャンパス マップ（大学公式のキャンパスマップ画像そのもの）。選んだ建物・設備のある建物に枠が表示されます">
+                    <div class="map-hl" data-bldg="k1" data-mbldg="k1" style="left:34.0%;top:28.0%;width:25.0%;height:29.5%"></div>
+                    <div class="map-hl" data-bldg="k2" data-mbldg="k2" style="left:55.8%;top:12.7%;width:17.2%;height:23.3%"></div>
+                    <div class="map-hl" data-bldg="k3" data-mbldg="k3" style="left:40.9%;top:15.9%;width:14.2%;height:12.6%"></div>
+                    <div class="map-hl" data-bldg="k5" data-mbldg="k5" style="left:23.2%;top:36.5%;width:9.5%;height:17.3%"></div>
+                    <div class="map-hl" data-bldg="k6" data-mbldg="k6" style="left:10.9%;top:20.4%;width:12.6%;height:43.4%"></div>
+                    <div class="map-hl" data-bldg="k7" data-mbldg="k7" style="left:29.5%;top:25.5%;width:7.0%;height:10.5%"></div>
+                    <div class="map-hl" data-bldg="gym" data-mbldg="gym" style="left:72.0%;top:42.8%;width:19.0%;height:19.4%"></div>
+                    <div class="map-hl" data-bldg="club" data-mbldg="club" style="left:60.3%;top:59.9%;width:14.4%;height:14.6%"></div>
+                    <div class="map-hl" data-bldg="dorm" data-mbldg="dorm" style="left:73.5%;top:21.0%;width:13.7%;height:21.5%"></div>
+                    <div class="map-hl" data-bldg="yakuso" data-mbldg="yakuso" style="left:2.8%;top:54.5%;width:8.2%;height:13.0%"></div>
+                    </div>
                   <button type="button" class="map-zoom-btn" id="map-zoom-open-mejiro">⤢ 拡大表示</button>
                 </div>
                 <div class="map-others-h">建物</div>
                 <div class="map-others" id="map-mejiro-bldgs">
-                  <button type="button" data-mbldg-btn="m1">1号館</button>
-                  <button type="button" data-mbldg-btn="m2">2号館</button>
+                  <button type="button" data-mbldg-btn="k1">1号館</button>
+                  <button type="button" data-mbldg-btn="k2">2号館</button>
+                  <button type="button" data-mbldg-btn="k3">3号館</button>
+                  <button type="button" data-mbldg-btn="k5">5号館</button>
+                  <button type="button" data-mbldg-btn="k6">6号館</button>
+                  <button type="button" data-mbldg-btn="k7">7号館</button>
+                  <button type="button" data-mbldg-btn="gym">体育館</button>
+                  <button type="button" data-mbldg-btn="club">クラブハウス</button>
+                  <button type="button" data-mbldg-btn="dorm">学生寮</button>
+                  <button type="button" data-mbldg-btn="yakuso">薬草園</button>
                 </div>
-                <p class="map-mejiro-status" id="map-mejiro-status">キャンパスと窓口の場所を出しています。建物マップは公式ページを特定できていないため入れていません。</p>
+                <p class="map-mejiro-status" id="map-mejiro-status">建物を選ぶと、マップ上で場所に枠が表示されます。</p>
                 
                 
               </div>
@@ -6732,7 +6690,7 @@ window.__hearingAvg = function(){ return null; };
                   <span class="pf-id-at" aria-hidden="true">@</span>
                   <input type="text" id="pf-userid" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="ユーザー名（@の後ろ）" />
                 </div>
-                <p class="pf-id-note">友だち追加とQRコードはまだ未対応です。@ID は無くても所属を保存でき、入力した場合はこの端末の中だけに残ります。</p>
+                <p class="pf-id-note">友だち追加で使う、あなた専用のIDです。半角の英数字と「_」「.」が使えます（3〜20文字）。QRコードにもこのIDが入ります。</p>
                 <div class="ph" style="margin-top:16px">アイコン画像</div>
                 <button type="button" class="pf-icon-reset" id="pf-icon-reset" style="display:none">初期アイコンに戻す</button>
                 <input type="file" id="pf-icon-file" accept="image/*" style="display:none" aria-label="アイコン画像を選ぶ" />
@@ -6894,11 +6852,12 @@ window.__hearingAvg = function(){ return null; };
             <div class="acard" id="account-card" aria-label="アカウント">
               <h3>アカウント</h3>
               <div id="fb-logged-out">
-                
+                <p>Googleアカウントでログインすると、あなたの @ID とQRコードが本物になります。@ID を伝えたりQRコードを見せたりして、実際に友だちとつながれるようになります。</p>
                 <div class="fb-login-row">
-                  <p class="src-note" style="line-height:1.8">現在、このアプリにはログインがありません。時間割・課題・出欠・口コミは、この端末の中だけに保存されます（他の学生には共有されません）。所属は @ID が無くても保存できます。</p>
+                  <button type="button" class="profile-edit-btn" id="btn-google-login"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Googleでログイン</button>
+                  <button type="button" class="fb-apple-btn" id="btn-apple-login"><svg viewBox="0 0 384 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Appleでサインイン</button>
                 </div>
-                <p class="fb-acct-status" id="fb-login-status" role="status"></p><p style="margin-top:10px;font-size:12px;line-height:1.7;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:underline">利用規約</a>および<a href="privacy.html" style="color:#8a8a95;text-decoration:underline">プライバシーポリシー</a>に同意したものとみなします</p>
+                <p class="fb-acct-status" id="fb-login-status" role="status"></p><p style="margin-top:10px;font-size:12px;line-height:1.7;color:#8a8a95">本アプリは非公式サービスです。大学およびその関係機関とは関係ありません。</p><p style="margin-top:10px;font-size:12px;line-height:1.7;color:#8a8a95">ログインすると、<a href="terms.html" style="color:#8a8a95;text-decoration:underline">利用規約</a>および<a href="privacy.html" style="color:#8a8a95;text-decoration:underline">プライバシーポリシー</a>に同意したものとみなします</p>
               </div>
               <div id="fb-logged-in" hidden>
                 <div class="fb-acct-row">
@@ -7095,6 +7054,48 @@ window.__loadScriptOnce = function(src){
         return w < 1 ? 1 : w;
       }
       var CUR_WEEK = 8; /* 旧互換のための残置。実際の週判定は curWeekFor(c.term) */
+      /* 授業週（公式学年暦ベース、2026-12-29 修正）: 学期開始からの7日ブロックのうち、
+         授業日（isClassDay）が1日でもある週だけを数える。休業が週の途中から始まる週は、
+         その週に授業日が残っていれば授業週として数える（例：冬期休業は12/26開始だが、
+         12/25（金・授業日）を含む週は数える。丸ごと授業のない週は数えない）。
+         学期の最終授業日（前期8/5・後期2/2、公式行事予定表）を超えた週は数えないので、
+         学期終了後に週数が増え続けることはない。「N週目」の表示にはこちらを使う。
+         開催そのものの週対応（curIdxFor・「今週」判定）は、開催日の暦週と突き合わせる
+         既存の curWeekFor のまま変えない（そちらは isClassDay／meetingDate で別途
+         開催日ベースに判定している）。 */
+      var TERM_CLASS_ENDS = { spring: "2026-08-05", autumn: "2027-02-02" }; /* 2026年度行事予定表: 前期最終授業日8/5（水16）・後期授業終了2/2（火16） */
+      function classWeekFor(term){
+        var s = TERM_STARTS[term] || TERM_STARTS[TT_TERM];
+        if (!s) return curWeekFor(term);
+        var st = parseDateStr(s); if (!st) return curWeekFor(term);
+        var en = TERM_CLASS_ENDS[term] ? parseDateStr(TERM_CLASS_ENDS[term]) : null;
+        var nw = new Date();
+        var td = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate());
+        var rawW = Math.floor(Math.round((td - st) / 86400000) / 7) + 1;
+        if (rawW < 1) return 1;
+        var count = 0;
+        for (var w = 1; w <= rawW; w++){
+          var ws = new Date(st.getFullYear(), st.getMonth(), st.getDate() + (w - 1) * 7);
+          if (en && ws.getTime() > en.getTime()) break;
+          var has = false;
+          for (var i = 0; i < 7; i++){
+            var d = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + i);
+            if (en && d.getTime() > en.getTime()) break;
+            if (isClassDay(d)) { has = true; break; }
+          }
+          if (has) count++;
+        }
+        return count < 1 ? 1 : count;
+      }
+      /* 科目詳細の「N週目」表示: 授業週を、その科目の授業計画の回数（sessionItems）で
+         頭打ちにする（全14回の科目で「15週目」と出さない）。計画が読めない場合は
+         授業週そのまま。内部の週判定には使わない。 */
+      function displayWeekFor(c){
+        var w = classWeekFor(c.term);
+        var n = sessionItems(c).length;
+        if (n > 0 && w > n) w = n;
+        return w;
+      }
 
       /* ===== 起動構造化（2026-12-10 step2）: 科目カタログ（courses-light.js）
          は初回描画の経路から外し、遅延ロードする。初回描画に必要なのは
@@ -7535,8 +7536,12 @@ window.__loadScriptOnce = function(src){
         return si;                              /* 公式の回数。計画が無い回数の無い科目は0で、母数を作らない */
       }
       /* 広島国際大学 2026年度の全学休講日（大学発行の学年暦で確認済み）。
-         祝日は授業実施日が多い（4/29・7/20・10/12・11/23 は授業日）ため、一般の祝日表は使わない。
-         冬季休業 12/24〜1/6 も授業なし。出典: 広島国際大学 学年暦（2026年度）。 */
+         全学休講日は下の NO_CLASS_DATES の11日（4/29・5/4・5/5・5/6・7/20・10/12・
+         10/30創立記念日・11/3・11/23・1/11・1/15）で、一般の祝日表は使わない。
+         冬期休業は 12/26〜1/4（12/25は金曜の授業日、1/5は月曜日授業の振替日で授業あり）。
+         出典: 広島国際大学 2026年度行事予定表（公式PDF、2026-12-29 再照合）。
+         ※旧コメントの「冬季休業 12/24〜1/6」「4/29等は授業日」は公式行事予定表と
+         食い違うため、実コード（isClassDay／CAL_SPECIAL）側の記述に統一した。 */
       var NO_CLASS_DATES = { "2026-04-29": 1, "2026-05-04": 1, "2026-05-05": 1, "2026-05-06": 1, "2026-07-20": 1, "2026-10-12": 1, "2026-10-30": 1, "2026-11-03": 1, "2026-11-23": 1, "2027-01-11": 1, "2027-01-15": 1 };
       function classDateStr(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
       function isClassDay(d){
@@ -7682,9 +7687,32 @@ window.__loadScriptOnce = function(src){
       var geoMsg = "";        /* 設定画面に出す理由メッセージ（許可拒否など） */
       var geoPerCourse = {}; /* code -> bool */
       var geoAutos = [];     /* 旧モック時代の自動表示用（互換のため残置。新規の自動記録は sessState に直接書く） */
-      /* 広島国際大学 東広島キャンパス（〒739-2695 広島県東広島市黒瀬学園台555-36）の概略座標と判定半径。
-         座標はキャンパス中心の概略値で、精密な測量値ではない。 */
-      var GEO_CAMPUS = { lat: 0, lon: 0, radiusM: 0 }; /* キャンパスの範囲を公式で確認していないため、位置情報の自動出欠は判定しない */
+      /* 広島国際大学の実在キャンパスは東広島・呉の2つだけ（公式アクセス
+         ページで確認・2026-12-29。広島市中区の旧「広島キャンパス」は
+         2020年3月に閉鎖されたため対象にしない）。座標の出典・半径の
+         根拠は build-log.md の「キャンパス座標の正確化（2026-12-29）」。
+         東広島（〒739-2695 東広島市黒瀬学園台555-36）: 公式アクセス
+         ページのGoogleマップリンク先のピン
+         34.31271,132.68895 と、住所ジオコード／Wikipedia掲載座標
+         34.31335,132.68687 が約220m差で同一敷地内にある。校地が約
+         33万㎡と広いため、両点の中点 34.31300,132.68790 を中心に
+         半径550m（両点とも中心から約105m以内に収まる）。
+         呉（〒737-0112 呉市広古新開5-1-1）: 公式Googleマップのピン
+         34.23833,132.61630 を中心に半径300m。住所ジオコード
+         34.23788,132.61634（約50m差）とWikipedia掲載座標
+         34.23686,132.61686（約170m差）もこの円に収まる。 */
+      var GEO_CAMPUSES = [
+        { id: "higashihiroshima", name: "東広島", lat: 34.31300, lon: 132.68790, radiusM: 550 },
+        { id: "kure",             name: "呉",     lat: 34.23833, lon: 132.61630, radiusM: 300 }
+      ];
+      var GEO_CAMPUS = GEO_CAMPUSES[0]; /* 互換用エイリアス（主キャンパス＝東広島）。内外判定は GEO_CAMPUSES 全キャンパスで行う */
+      function geoCampusAt(lat, lon){
+        for (var i = 0; i < GEO_CAMPUSES.length; i++){
+          var cp = GEO_CAMPUSES[i];
+          if (geoDistanceM(lat, lon, cp.lat, cp.lon) <= cp.radiusM) return cp;
+        }
+        return null;
+      }
       function geoDistanceM(lat1, lon1, lat2, lon2){
         var R = 6371000, rad = Math.PI / 180;
         var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
@@ -7692,17 +7720,14 @@ window.__loadScriptOnce = function(src){
           Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return 2 * R * Math.asin(Math.sqrt(a));
       }
-      /* 出席判定エリア（2026-12-08 変更）：中心350m円だけだと東側の建物
-         （21・28号館など）が判定から漏れるため、マップの建物ハイライト
-         矩形（.map-hl[data-bldg]）の位置を MAP_GEO_BOX で実座標に投影した
-         建物ごとの円との和集合で判定する。各円の半径は、矩形の中心から
-         角までの距離＋GPS誤差マージン60m。中心円も残すので、従来「圏内」
-         だった場所が「圏外」になることはない。2号館は地図の範囲
-         外だが、中心円と13・10号館の円に収まる位置にある。呉
-         キャンパスには位置の基準データが無いため対象外（従来どおり）。 */
+      /* 出席判定エリア（2026-12-29 変更）：GEO_CAMPUSES の各キャンパス
+         円との和集合で判定する。建物ごとの円（GEO_BLDGS）は、公式の
+         建物配置を座標レベルで確認できていないため空のまま（当てずっ
+         ぽうの建物座標は入れない）。キャンパス円は敷地全体を含む半径
+         にしてあるので、建物円が無くても学内の建物は円に収まる。 */
       var GEO_BLDGS = [];
       function geoOnCampusAt(lat, lon){
-        if (geoDistanceM(lat, lon, GEO_CAMPUS.lat, GEO_CAMPUS.lon) <= GEO_CAMPUS.radiusM) return true;
+        if (geoCampusAt(lat, lon)) return true;
         for (var i = 0; i < GEO_BLDGS.length; i++){
           var b = GEO_BLDGS[i];
           if (geoDistanceM(lat, lon, b.lat, b.lon) <= b.r) return true;
@@ -7717,7 +7742,10 @@ window.__loadScriptOnce = function(src){
          こともしない（従来は一律に破棄していたため、屋内の粗い測位しか
          取れない日は証拠が丸ごと消えていた）。 */
       function geoCertainlyInside(lat, lon, acc){
-        if (geoDistanceM(lat, lon, GEO_CAMPUS.lat, GEO_CAMPUS.lon) + acc <= GEO_CAMPUS.radiusM) return true;
+        for (var ci = 0; ci < GEO_CAMPUSES.length; ci++){
+          var cp2 = GEO_CAMPUSES[ci];
+          if (geoDistanceM(lat, lon, cp2.lat, cp2.lon) + acc <= cp2.radiusM) return true;
+        }
         for (var i = 0; i < GEO_BLDGS.length; i++){
           var b = GEO_BLDGS[i];
           if (geoDistanceM(lat, lon, b.lat, b.lon) + acc <= b.r) return true;
@@ -7735,7 +7763,14 @@ window.__loadScriptOnce = function(src){
         }
         return geoOnCampusAt(lat, lon);
       }
-      var GEO_AUTO_LABEL = { a:"出席（東広島で自動）", l:"遅刻（東広島で自動）", x:"欠席（東広島で自動）" };
+      var GEO_AUTO_LABEL = { a:"出席", l:"遅刻", x:"欠席" };
+      /* 自動記録のラベルは科目のキャンパス（hiuCampus）で出し分ける。
+         キャンパスが分からない科目は「（自動）」だけにする。 */
+      function geoAutoLabelFor(c, kind){
+        var base = GEO_AUTO_LABEL[kind] || "";
+        var n = c && c.hiuCampus ? c.hiuCampus : "";
+        return base + "（" + (n ? n + "で" : "") + "自動）";
+      }
       function curIdxFor(c){
         /* Meeting モデル: 今週の最初の開催の連番（0始まり）を返す。計画項目の番号ではない */
         var slots = offeringSlots(c);
@@ -7809,7 +7844,8 @@ window.__loadScriptOnce = function(src){
            色だけでなく「キャンパス内／外」の文字も常に出す */
         chip.style.display = "";
         chip.hidden = false;
-        var state = "in", label = "東広島キャンパス内";
+        var __gc = (geoLastLat !== null && geoLastLon !== null) ? geoCampusAt(geoLastLat, geoLastLon) : null;
+        var state = "in", label = __gc ? __gc.name + "キャンパス内" : "キャンパス内";
         if (!geoOnCampus){
           state = "out"; label = "キャンパス外";
           var d = new Date(); var mins = d.getHours() * 60 + d.getMinutes();
@@ -7900,9 +7936,29 @@ window.__loadScriptOnce = function(src){
         renderSettingValues();
         var box = document.getElementById("geo-settings");
         if (!box) return;
-        geoEnabled = false;
-        box.innerHTML = '<p class="src-note" style="line-height:1.8">位置情報の自動出欠は未対応です。東広島・呉キャンパスの範囲を公式で確認していないため、当てずっぽうの座標で出席を付けません。出欠は授業詳細の各回から記録できます。</p>' +
-          '<p class="src-note" style="line-height:1.8">この版は位置情報を取得しません。座標が保存されたり、サーバーへ送られたりすることもありません。</p>';
+        /* 2026-12-29: 両キャンパスの座標を公式情報で確定したため、自動
+           出欠を有効化する。以前の「未対応」スタブ（geoEnabled を毎回
+           false に落とす処理）は廃止。座標の出典は GEO_CAMPUSES の
+           コメントと build-log.md を参照。 */
+        box.innerHTML =
+          '<p class="src-note" style="line-height:1.8">東広島・呉の両キャンパスに対応しています。キャンパスの範囲は、大学公式のアクセス情報で確認した座標を使っています。授業開始時点でキャンパス内にいれば出席として自動で記録します（本人記録は上書きしません）。</p>' +
+          '<p class="src-note" style="line-height:1.8">位置情報の許可：' + geoAuthLabel() + '</p>' +
+          (geoMsg ? '<p class="src-note" style="line-height:1.8">' + esc(geoMsg) + '</p>' : '') +
+          '<button type="button" class="geo-settings-btn" id="geo-toggle-btn">' + (geoEnabled ? '自動出欠をオフにする' : '自動出欠をオンにする') + '</button>' +
+          '<p class="src-note" style="line-height:1.8">座標は判定にだけ使い、保存されたり、サーバーへ送られたりすることはありません。</p>';
+        var btn = document.getElementById("geo-toggle-btn");
+        if (btn) btn.addEventListener("click", function(){
+          if (geoEnabled){
+            geoEnabled = false; geoKnown = false; geoOnCampus = false; geoMsg = "";
+            nativeGeoStop(); __save();
+            renderGeoSettings(); renderGeoChip(); renderMapMe();
+          } else {
+            geoEnabled = true; geoMsg = "";
+            __save(); nativeGeoSync();
+            geoFetchPosition(true);
+            renderGeoSettings(); renderGeoChip();
+          }
+        });
       }
       /* 位置の実測はこの関数だけが行う。呼ばれるのは「設定で ON にした
          瞬間」「ON のままアプリを開いた時」「ON のまま一定間隔が空いた時」
@@ -8429,16 +8485,15 @@ window.__loadScriptOnce = function(src){
          （maybeAutoRecordAttendance）は全方式で完全に同一。座標は
          判定にだけ使い、保存も送信もしない（B案のまま）。 ---------- */
       var CAMPUS_FENCES = [
-        /* 判定エリア（GEO_CAMPUS 円 ∪ GEO_BLDGS の全円）を覆う3つの円。
-           フェンスは「アプリを起こすため」のものなので判定エリアより
-           広くてよく、入った後の判定はワンショット実測で精密に行う。
-           各半径は、カバー対象の全円について dist(中心, 建物中心) +
-           建物半径 を満たす最小値＋目覚ましマージン40m で決めた。
-           導出と全棟カバーの検証: hidden-work/geofence-20261208/
-           harness-fence.js（GEO_BLDGS を変えたら再検証すること）。 */
-        { id: "campus-center", lat: 35.6847,  lon: 139.7323,  radiusM: 560 },
-        { id: "campus-east",   lat: 35.68684, lon: 139.73596, radiusM: 480 },
-        { id: "campus-south",  lat: 35.68259, lon: 139.73302, radiusM: 500 }
+        /* 判定エリア（GEO_CAMPUSES の各円）を覆うフェンス。2026-12-29
+           に広島国際の実座標へ差し替え（それまでは他大学の仮値が残って
+           いた）。フェンスは「アプリを起こすため」のものなので判定円
+           より広くてよく、半径は判定半径＋目覚ましマージン60m。入った
+           後の出席判定はワンショット実測で GEO_CAMPUSES により行う。
+           ネイティブプラグイン側に座標の直書きは無く、フェンス定義は
+           この配列が唯一の定義（registerFences で渡す）。 */
+        { id: "higashihiroshima", lat: 34.31300, lon: 132.68790, radiusM: 610 },
+        { id: "kure",             lat: 34.23833, lon: 132.61630, radiusM: 360 }
       ];
       var nativeGeoWatcherId = null;   /* Android watcher の id（従来どおり） */
       var nativeGeoStarting = false;
@@ -8660,33 +8715,39 @@ window.__loadScriptOnce = function(src){
          位置情報の用途は、出欠の自動記録と「出席圏内かどうか」の表示だけ。
          追跡・履歴・位置共有はしない。座標はメモリ上だけに保持し、保存・
          送信は一切しない（従来方針どおり）。公式マップ画像は模式図のため
-         ピンの位置は目安。投影の対応付け：画像の範囲を東広島キャンパス周辺
-         の緯度経度ボックス（lat 35.6802–35.6892 / lon 139.7268–139.7378、
-         約1km四方）とみなす等角投影。ボックスは、350m 判定円（直径700m）
-         が画像内に収まる大きさにした（約543m四方では円がはみ出す）。
-         キャンパス中心 GEO_CAMPUS は画像中央（50%, 50%）に対応する。 */
-      var MAP_GEO_BOX = { latMin: 0, latMax: 0, lonMin: 0, lonMax: 0 };
+         ピンの位置は目安。投影の対応付け：範囲を東広島キャンパス周辺
+         の緯度経度ボックス（lat 34.30850–34.31750 / lon 132.68240–
+         132.69340、約1km四方）とみなす等角投影。ボックスは、東広島の
+         判定円（半径550m）がほぼ収まる大きさにした。キャンパス中心
+         GEO_CAMPUS はボックス中央（50%, 50%）に対応する。呉キャンパ
+         スの表示ではピンはボックス外になり「範囲外」表示に倒れる
+         （出席判定は GEO_CAMPUSES で両キャンパスとも行う）。 */
+      /* 現在地ピンの投影：公式マップ画像（イラスト）の表示範囲に合わせた
+         緯度経度ボックスで等角投影する。イラストのためピンは目安だが、
+         キャンパス中心は判定中心（GEO_CAMPUSES）と一致させてある。
+         2026-12-29：東広島・呉の両キャンパス対応（従来は東広島のみで、
+         呉表示ではピンが「範囲外」に倒れていた）。 */
+      var MAP_GEO_BOXES = {
+        HH: { latMin: 34.30950, latMax: 34.31650, lonMin: 132.68350, lonMax: 132.69230 },
+        KU: { latMin: 34.23533, latMax: 34.24133, lonMin: 132.61130, lonMax: 132.62130 }
+      };
+      var MAP_GEO_BOX = MAP_GEO_BOXES.HH; /* 互換用（主キャンパス） */
       var geoLastLat = null, geoLastLon = null; /* 直近の実測（メモリのみ・保存しない） */
       var geoLastAccuracy = null; /* 直近の実測の精度(m)。250超は表示専用（出席判定に使わない） */
       var geoFixFailed = false;   /* 直近の明示測位が失敗した（未取得と区別して表示する） */
       var geoPermDenied = false;
-      function mapProject(lat, lon){
+      function mapBoxForStage(id){
+        return (id === "tabmap-stage-mejiro" || id === "map-stage-mejiro") ? MAP_GEO_BOXES.KU : MAP_GEO_BOXES.HH;
+      }
+      function mapProject(lat, lon, box){
+        box = box || MAP_GEO_BOX;
         return {
-          x: (lon - MAP_GEO_BOX.lonMin) / (MAP_GEO_BOX.lonMax - MAP_GEO_BOX.lonMin) * 100,
-          y: (MAP_GEO_BOX.latMax - lat) / (MAP_GEO_BOX.latMax - MAP_GEO_BOX.latMin) * 100
+          x: (lon - box.lonMin) / (box.lonMax - box.lonMin) * 100,
+          y: (box.latMax - lat) / (box.latMax - box.latMin) * 100
         };
       }
-      function mapZoneRect(){
-        var c = mapProject(GEO_CAMPUS.lat, GEO_CAMPUS.lon);
-        var rad = GEO_CAMPUS.radiusM / 6371000;
-        var dLat = rad * 180 / Math.PI;
-        var dLon = rad / Math.cos(GEO_CAMPUS.lat * Math.PI / 180) * 180 / Math.PI;
-        var w = 2 * dLon / (MAP_GEO_BOX.lonMax - MAP_GEO_BOX.lonMin) * 100;
-        var h = 2 * dLat / (MAP_GEO_BOX.latMax - MAP_GEO_BOX.latMin) * 100;
-        return { left: c.x - w / 2, top: c.y - h / 2, width: w, height: h, cx: c.x, cy: c.y };
-      }
-      function mapPinPos(lat, lon){
-        var p = mapProject(lat, lon);
+      function mapPinPos(lat, lon, box){
+        var p = mapProject(lat, lon, box);
         var inside = p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
         return { x: Math.min(98.5, Math.max(1.5, p.x)), y: Math.min(98.5, Math.max(1.5, p.y)), inside: inside };
       }
@@ -8694,7 +8755,8 @@ window.__loadScriptOnce = function(src){
         if (!geoEnabled) return "off";
         if (geoPermDenied) return "denied";
         if (geoLastLat === null || geoLastLon === null) return "nofix";
-        if (!mapPinPos(geoLastLat, geoLastLon).inside) return "far";
+        if (!mapPinPos(geoLastLat, geoLastLon, MAP_GEO_BOXES.HH).inside &&
+            !mapPinPos(geoLastLat, geoLastLon, MAP_GEO_BOXES.KU).inside) return "far";
         return geoOnCampus ? "in" : "out";
       }
       function mapMeEls(stage){
@@ -8710,7 +8772,9 @@ window.__loadScriptOnce = function(src){
       }
       function renderMapMe(){
         var state = mapMeState();
-        ["tabmap-stage", "map-stage"].forEach(function(id){
+        /* 4ステージ（マップタブ／授業詳細 × 東広島／呉）。各ステージは
+           自分のキャンパスのボックスで投影し、範囲外ならピンを隠す。 */
+        ["tabmap-stage", "map-stage", "tabmap-stage-mejiro", "map-stage-mejiro"].forEach(function(id){
           var stage = document.getElementById(id);
           if (!stage) return;
           var els = mapMeEls(stage);
@@ -8720,7 +8784,8 @@ window.__loadScriptOnce = function(src){
           if (state === "off" || state === "denied" || state === "nofix"){
             els.pin.style.display = "none";
           } else {
-            var pp = mapPinPos(geoLastLat, geoLastLon);
+            var pp = mapPinPos(geoLastLat, geoLastLon, mapBoxForStage(id));
+            if (!pp.inside){ els.pin.style.display = "none"; return; }
             els.pin.style.display = "";
             els.pin.style.left = pp.x + "%"; els.pin.style.top = pp.y + "%";
             els.pin.classList.toggle("out", state !== "in");
@@ -8733,12 +8798,12 @@ window.__loadScriptOnce = function(src){
         if (st){
           st.textContent =
             (state === "denied" || (state === "off" && geoPermDenied)) ? "位置情報の許可がないため、現在地を表示できません。" :
-            state === "off" ? "現在地の表示と位置情報の自動出欠は未対応です（東広島・呉キャンパスの範囲を公式で確認していないため）。教室番号の体系を公式で確認できていないため、番号から建物は出していません。" :
+            state === "off" ? "現在地の表示と位置情報の自動出欠はオフです（設定の「出欠の自動記録」でオンにできます）。教室番号から建物も探せます。" :
             state === "nofix" ? (geoFixFailed ? "位置情報を取得できませんでした。マップを開き直すと再試行します。" : "位置情報未取得です。") :
-            state === "far" ? "現在地はマップの範囲外です（出席圏外）。ピンは最寄りの端に表示しています。" :
+            state === "far" ? "現在地はマップの範囲外です（出席圏外）。" :
             (typeof geoLastAccuracy === "number" && geoLastAccuracy > 250) ? "現在地はおおよその位置です（精度が低いため出席判定には使いません）。" :
-            state === "in" ? "現在地：出席圏内（東広島キャンパス内）です。" :
-            "現在地：出席圏外（東広島キャンパスの外）です。";
+            state === "in" ? "現在地：出席圏内（" + ((geoLastLat !== null && geoLastLon !== null && geoCampusAt(geoLastLat, geoLastLon)) ? geoCampusAt(geoLastLat, geoLastLon).name : "東広島") + "キャンパス内）です。" :
+            "現在地：出席圏外（東広島・呉どちらのキャンパスの外）です。";
         }
         var sb = document.getElementById("tabmap-open-settings");
         if (sb) sb.hidden = !(state === "denied" || (state === "off" && geoPermDenied) ||
@@ -9722,9 +9787,16 @@ window.__loadScriptOnce = function(src){
          only the building is located — no in-building floor plan is published
          officially, so the sheet says so instead of inventing one. */
       function parseRoomToken(tok){
-        /* 教室は「146」「3102」のような番号と「電気・電子実験室」のような室名が混在し、
-           東広島と呉で番号体系も違う。公式で体系を確認できていないため、
-           番号から建物や階を断定しない。 */
+        /* 広島国際の教室番号体系（公式の学生便覧「教室・研究室等配置図」と
+           収録科目データで照合済み 2026-12-29）：
+           東広島＝3桁 [号館][階][番号]（例 142＝1号館4階、231＝2号館3階）
+           呉＝4桁 [号館][階][番号2桁]（例 1301＝1号館3階、6301＝6号館3階）
+           実習室などの室名は建物を断定できないため対象外（null）。 */
+        var t = String(tok == null ? "" : tok).replace(/[０-９]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9]/g, "");
+        var m = t.match(/^([123])(\d)(\d)$/);
+        if (m) return { token: t, key: "h" + m[1], campus: "HH", floor: parseInt(m[2], 10), label: m[1] + "号館 " + m[2] + "階" };
+        m = t.match(/^([123567])(\d)(\d{2})$/);
+        if (m) return { token: t, key: "k" + m[1], campus: "KU", floor: parseInt(m[2], 10), label: "呉 " + m[1] + "号館 " + m[2] + "階" };
         return null;
       }
       /* Every room of a course: the effective (possibly changed) room first,
@@ -9744,7 +9816,7 @@ window.__loadScriptOnce = function(src){
           [].forEach(push);
         }
         /* (bx) 教室欄の文章・括弧内に埋め込まれた教室番号も拾う（例：「火3・火4とも 9-053Ｃ」「史学科会議室（7-1011）」） */
-        (String(c.room || "").match(/(\d{1,2}|紀)-(?:B\d{3}|\d{3,4})[A-Ca-cＡ-Ｃａ-ｃ]?/g) || []).forEach(push);
+        (String(c.room || "").match(/\d{3,4}/g) || []).forEach(push);
         return out;
       }
       var mapCtx = null; /* {code, rooms:[parsed…]} */
@@ -9753,15 +9825,36 @@ window.__loadScriptOnce = function(src){
         var rooms = roomsOfCourse(c, effRoom);
         if (!rooms.length) return;
         mapCtx = { code: code, rooms: rooms };
-        setMapCampus("yotsuya"); /* 収録科目の教室はすべて東広島なので、開くときは必ず東広島 */
         var chg = effChange(code, (c && c.day != null) ? dateStrForWeekday(c.day, 0) : null);
         var changed = !!(chg && chg.type === "room" && effRoom === chg.newRoom);
-        document.getElementById("map-target-sub").textContent =
-          dispTitle(c) + " ・ " + slotText(c) + (changed ? " ・ 今週は教室変更のため " + chg.newRoom + " で実施" : "");
-        setMapTarget(rooms[0].token);
+        var subText = dispTitle(c) + " ・ " + slotText(c) + (changed ? " ・ 今週は教室変更のため " + chg.newRoom + " で実施" : "");
+        if (rooms[0].campus === "KU"){
+          /* 呉キャンパスの科目は呉ペインで開く（教室は呉4桁体系） */
+          setMapCampus("mejiro");
+          setMapTargetKure(rooms[0].token, subText);
+        } else {
+          setMapCampus("yotsuya");
+          document.getElementById("map-target-sub").textContent = subText;
+          setMapTarget(rooms[0].token);
+        }
         document.getElementById("sheet-map").classList.add("on");
         var sc = document.querySelector("#sheet-map .screen");
         if (sc) sc.scrollTop = 0;
+      }
+      function setMapTargetKure(token, subText){
+        if (!mapCtx) return;
+        var rooms = mapCtx.rooms, cur = null;
+        rooms.forEach(function(r){ if (r.token === token) cur = r; });
+        if (!cur) cur = rooms[0];
+        document.querySelectorAll("#map-stage-mejiro .map-hl").forEach(function(g){
+          g.classList.toggle("hit", g.getAttribute("data-bldg") === cur.key);
+        });
+        document.querySelectorAll("#map-mejiro-bldgs [data-mbldg-btn]").forEach(function(b){
+          b.classList.toggle("on", b.getAttribute("data-mbldg-btn") === cur.key);
+        });
+        var st = document.getElementById("map-mejiro-status");
+        if (st) st.innerHTML = "<b>" + esc(cur.label) + "</b> ― 教室番号 " + esc(cur.token) + (subText ? "<br>" + esc(subText) : "");
+        mejiroSel = cur.key;
       }
       function setMapTarget(token){
         if (!mapCtx) return;
@@ -9811,7 +9904,18 @@ window.__loadScriptOnce = function(src){
         if (sc) sc.scrollTop = 0;
       }
       var mejiroSel = null; /* "m1" | "m2" | null */
-      var MEJIRO_INFO = { m1: "<b>呉キャンパス</b> ― 看護学部・薬学部・医療栄養学科・社会学科 地域創生学専攻。〒737-0112 広島県呉市広古新開5-1-1" };
+      var MEJIRO_INFO = {
+        k1: "<b>呉キャンパス 1号館</b> ― 教務係・学生係（1階）、保健室・学生相談室（2階）、食堂があります。",
+        k2: "<b>呉キャンパス 2号館</b>",
+        k3: "<b>呉キャンパス 3号館（教育会館）</b> ― 陽だまりレストラン（1階）、ラーニング・コモンズ（3階）があります。",
+        k5: "<b>呉キャンパス 5号館</b> ― 図書館（呉分館）があります。",
+        k6: "<b>呉キャンパス 6号館</b> ― 薬学部の棟（10階建て）です。",
+        k7: "<b>呉キャンパス 7号館</b>",
+        gym: "<b>呉キャンパス 体育館</b>",
+        club: "<b>呉キャンパス クラブハウス</b>",
+        dorm: "<b>呉キャンパス 学生寮</b>",
+        yakuso: "<b>薬草園</b> ― 薬学部の校舎の横にあります。"
+      };
       function setMejiroBldg(key){
         mejiroSel = (mejiroSel === key) ? null : key;
         document.querySelectorAll("#map-stage-mejiro .map-hl").forEach(function(g){
@@ -9823,7 +9927,7 @@ window.__loadScriptOnce = function(src){
         var st = document.getElementById("map-mejiro-status");
         if (st){
           if (mejiroSel && MEJIRO_INFO[mejiroSel]) st.innerHTML = MEJIRO_INFO[mejiroSel];
-          else st.textContent = "キャンパスと窓口の場所を出しています。建物マップは公式ページを特定できていないため入れていません。";
+          else st.textContent = "建物を選ぶと、マップ上で場所に枠が表示されます。";
         }
       }
 
@@ -10589,7 +10693,7 @@ function __splitGrading(rows){
             var sv = sessState[code][mi] || "";
             var auto = (!sv && geoEnabled && geoPerCourse[code] !== false) ? autoRecordFor(code, mi) : null;
             if (auto){
-              return extra.concat(['<li class="sess has-auto'+(cur?' cur':"")+'" data-sess="'+mi+'" role="button" tabindex="0" aria-label="第'+it.kai+'回は自動で「'+SESS_LABEL[auto.kind]+'」と記録されています（タップで本人記録に直せます）"><span class="wn">'+it.kai+'</span><span>'+esc(topic)+'</span>'+(cur?'<span class="thisweek">今週</span>':"")+'<span class="sess-chip s'+(auto.kind==="a"?"aa":auto.kind==="l"?"al":"ax")+'" data-chip="'+mi+'"'+(cur?' style="margin-left:6px"':"")+'>'+GEO_AUTO_LABEL[auto.kind]+'</span></li>']);
+              return extra.concat(['<li class="sess has-auto'+(cur?' cur':"")+'" data-sess="'+mi+'" role="button" tabindex="0" aria-label="第'+it.kai+'回は自動で「'+SESS_LABEL[auto.kind]+'」と記録されています（タップで本人記録に直せます）"><span class="wn">'+it.kai+'</span><span>'+esc(topic)+'</span>'+(cur?'<span class="thisweek">今週</span>':"")+'<span class="sess-chip s'+(auto.kind==="a"?"aa":auto.kind==="l"?"al":"ax")+'" data-chip="'+mi+'"'+(cur?' style="margin-left:6px"':"")+'>'+geoAutoLabelFor(courseForSess(code), auto.kind)+'</span></li>']);
             }
             return extra.concat(['<li class="sess'+(cur?' cur':"")+'" data-sess="'+mi+'" role="button" tabindex="0" aria-label="第'+it.kai+'回の出欠を記録（タップで 出席→遅刻→欠席→休講→未記録）"><span class="wn">'+it.kai+'</span><span>'+esc(topic)+'</span>'+(cur?'<span class="thisweek">今週</span>':"")+'<span class="sess-chip '+(sv?("s"+sv):"")+'" data-chip="'+mi+'"'+(cur?' style="margin-left:6px"':"")+'>'+(sv?SESS_LABEL[sv]:"未記録")+'</span></li>']);
           }).reduce(function(a,b){ return a.concat(b); }, []).join("");
@@ -10660,7 +10764,7 @@ function __splitGrading(rows){
           '</ul>' +
           courseSchedHTML(c) +
           '<div class="panel"><div class="ph">成績評価</div><p style="font-size:13.5px;line-height:1.8;margin:0">評価基準は複製禁止条項のため複製していません。公式シラバスの詳細ページで確認してください。</p><p class="src-note" style="margin-top:8px">広島国際の成績はS・A・B・Cが合格です（履修規定）。</p></div>' +
-          '<div class="panel"><div class="ph">授業計画' + (c.hiuSched === "weekly" && hiuTermIsCurrent(c.term) && curWeekFor(c.term) >= 1 && curWeekFor(c.term) <= 0 ? ' <span class="weekpill">' + curWeekFor(c.term) + '週目</span>' : '') + '</div>'+planHtml+
+          '<div class="panel"><div class="ph">授業計画' + (c.hiuSched === "weekly" && hiuTermIsCurrent(c.term) && classWeekFor(c.term) >= 1 ? ' <span class="weekpill">' + displayWeekFor(c) + '週目</span>' : '') + '</div>'+planHtml+
             (geoAutos.some(function(d){ return d.code===code && geoEnabled && geoPerCourse[code] !== false; }) ? '<p class="src-note" style="margin-top:10px;line-height:1.75">違ったらその回をタップで修正（本人記録が優先）<br>確定は不要</p>' : '') +
             '<p class="src-note" style="margin-top:8px">'+(function(){ var __a = annualOf(c), __r3 = annualRange(c); return __a ? 'この授業は通年で全'+__a.total+'回です（'+(c.term === "spring" ? "前期" : "後期")+'は第'+(__r3.from+1)+'〜'+__r3.to+'回。出欠の記録は通し番号のままです）' : sessionItems(c).length ? '公式シラバスの「授業の流れ」は全'+sessionItems(c).length+'行です' + (c.hiuSeg && c.hiuSeg !== "all" ? '（'+c.hiuTermLabel+'のクォーター開講）' : '') + (c.hiuTermLabel === "通年" ? '（通年。前期／後期への配分は公式で確定できないため、全回を両学期に出しています）' : '') : '回数は確定していません'; })() + (function(){ var pi = planItems(c); var np = 0, nn = 0; pi.forEach(function(x){ if (x.kind === "p") np++; if (x.kind === "n") nn++; }); var t = ""; if (np) t += "。部の概要" + np + "件"; if (nn) t += (np ? "と" : "。") + "備考" + nn + "件"; if (t) t += "は授業回数に含めていません"; return t; })() + '。回数は公式シラバス「授業の流れ」の行数で、内容そのものは複製禁止条項のため複製していません。「今週」の判定は2026年度行事予定表の授業日で出しています（振替授業と、キャンパス別の大学祭休講10/16呉・10/23東広島まで反映しています。各回の日付は、回数と開催日の対応を公式で確認できない科目があるため表示していません）。クォーターの前半と後半の境界日は公式に公表されていないため、回数の半分で分けています。' + (sessionItems(c).length ? '進行は休講・補講で前後します。各回をタップすると、その回だけの出欠を記録できます。' : '') + '</p>' + (planConf(c) === 'unresolved' ? '<p class="src-note" style="margin-top:8px">この科目はシラバスの記載形式のため、授業内容と開催回の対応が確定していません。出欠は開催順に記録されます。</p>' : '') + '</div>' +
           (function(){
@@ -11212,7 +11316,7 @@ function __splitGrading(rows){
         var p = PERIODS[c.period-1] || { s:"", e:"" };
         var html = '<div class="course-hero" style="background:'+resBg(c)+';color:'+resInk(c)+'"><div class="en">'+esc(c.en)+'</div><h2>'+esc(dispTitle(c))+(window.__catChip?window.__catChip(c):'')+'</h2>' +
           '<p style="margin:8px 0 0;font-size:12.5px;opacity:.92">'+(c.period===7 ? (c.hiuKind || '期間外・実習など') : (c.day < 0 || c.period < 1) ? '曜日時限未定' : DAYS[c.day]+c.period+'限（'+p.s+'–'+p.e+'）') +'・'+esc(c.room)+' ・ '+(annualOf(c) ? '通年全'+annualOf(c).total+'回（この学期は'+total+'回）' : '全'+total+'回')+'</p></div>';
-        html += '<p style="font-size:13px;line-height:1.7;margin:0 0 12px">回をタップすると、その回の出欠を記録できます。位置情報の自動記録は、キャンパスの範囲を確認していないため使っていません。</p>';
+        html += '<p style="font-size:13px;line-height:1.7;margin:0 0 12px">回をタップすると、その回の出欠を記録できます。位置情報の自動記録は、設定の「出欠の自動記録」をオンにすると、東広島・呉どちらのキャンパスでも判定して記録します。</p>';
         if (planConf(c) === 'unresolved') html += '<p style="font-size:12.5px;line-height:1.7;margin:0 0 12px">この科目はシラバスの記載形式のため、授業内容と開催回の対応が確定していません。出欠は開催日ごとに記録されます。</p>';
         html += '<div class="sem-sum">' +
           '<div class="ss-box"><div class="ss-v" style="color:#2e7d43">'+cnt.a+'</div><div class="ss-k">出席</div></div>' +
@@ -11228,7 +11332,7 @@ function __splitGrading(rows){
           '</div>' +
           (hasLim ? '<div class="sg-bar"><i style="width:'+(limit>0 ? Math.min(100, cnt.x/limit*100) : 100)+'%"></i></div>' : '') +
           '</div>';
-        html += '<div class="sem-legend"><span><i style="background:#A63A55"></i>本人記録（濃色）</span><span><i style="background:#F9E9EE;border:1px solid #bcdcc9"></i>自動記録（この版では未対応）</span><span><i style="background:var(--app-line)"></i>'+"未記録"+'</span></div>';
+        html += '<div class="sem-legend"><span><i style="background:#A63A55"></i>本人記録（濃色）</span><span><i style="background:#F9E9EE;border:1px solid #bcdcc9"></i>自動記録</span><span><i style="background:var(--app-line)"></i>'+"未記録"+'</span></div>';
         html += '<div class="sem-grid">' + list.map(function(s, idx){
           var cls, stTxt, srcTxt;
           if (!s.st){ cls = "unrec"; stTxt = "未記録"; srcTxt = ""; }
@@ -11634,8 +11738,12 @@ function __splitGrading(rows){
          tap highlights its building and names the floor. Anything the image
          does not locate (prayer room, nursery, guard stations…) is left out
          rather than guessed — the tab says so under the lists. */
-      var TAB_BLDGS = [["HH", "東広島キャンパス", "保健医療・総合リハビリテーション・健康スポーツ・健康科学（心理／医療経営／社会福祉学専攻）"], ["KU", "呉キャンパス", "看護・薬学・医療栄養・地域創生学専攻"]];
-      var TAB_FACS = [["保健室・学生相談室（東広島）", "HH", "1号館2階"], ["保健室・学生相談室（呉）", "KU", "1号館2階"], ["教務係・学生係（東広島）", "HH", "2号館2階"], ["教務係・学生係（呉）", "KU", "1号館1階"]];
+      /* 建物・設備は公式キャンパスマップ（東広島＝健康スポーツ学部サイト／
+         呉＝薬学部サイト掲載の公式マップ画像）に載っているものだけ。
+         枠座標は公式マップ画像上の実建物位置に合わせた（2026-12-29 実測）。
+         TAB_FACS は [名前, 建物キー（配列=複数）, 場所, キャンパス]。 */
+      var TAB_BLDGS = [["h1", "1号館", "保健医療・健康スポーツなどの講義室、図書館（本館）、保健室・学生相談室（2階）"], ["h2", "2号館", "教務係・学生係（2階）、レストラン野呂（1階）、証明書自動発行機（2階）"], ["h3", "3号館", "総合リハビリテーション、図書館（本館）"], ["kodo", "講堂", "講堂"], ["gym", "体育館", "体育館"], ["awc", "Active Wellness Center", "アクティブ・ウェルネス・センター"], ["dorm", "学生寮", "学生寮A〜F棟"], ["club", "クラブハウス", "クラブハウス"], ["field", "陸上競技場", "HIU総合スポーツフィールド（陸上競技場・サッカー場）"]];
+      var TAB_FACS = [["保健室・学生相談室（東広島）", "h1", "1号館2階", "HH"], ["教務係・学生係（東広島）", "h2", "2号館2階", "HH"], ["図書館（東広島）", ["h1", "h3"], "1号館・3号館", "HH"], ["レストラン野呂", "h2", "2号館1階", "HH"], ["証明書自動発行機", "h2", "2号館2階", "HH"], ["保健室（呉）", "k1", "1号館2階", "KU"], ["教務係・学生係（呉）", "k1", "1号館1階", "KU"], ["図書館・呉分館", "k5", "5号館", "KU"], ["食堂（呉）", "k1", "1号館1階", "KU"], ["陽だまりレストラン", "k3", "3号館1階", "KU"], ["AED（呉）", ["k6", "k1", "k2", "gym", "club"], "各建物の1階（マップのハートマーク）", "KU"]];
       var tabMapSelId = null;
       function tabChip(id, label, search){
         return '<button type="button" data-tchip="' + id + '" data-tsearch="' + esc(String(search).toLowerCase()) + '">' + esc(label) + '</button>';
@@ -11650,9 +11758,7 @@ function __splitGrading(rows){
         });
         if (fb) fb.querySelectorAll("[data-tchip]").forEach(function(btn, i){
           btn.addEventListener("click", function(){
-            var f = TAB_FACS[i];
-            if (Array.isArray(f[1])) selectTabMapMulti("f" + i, f[1], f[0], f[2] + " ― 公式ページで場所を確認できます");
-            else selectTabMap("f" + i, f[1], f[0], f[2] + " ― 公式ページで場所を確認できます");
+            applyFacilitySelection(TAB_FACS[i], "f" + i, true);
           });
         });
       })();
@@ -11699,9 +11805,7 @@ function __splitGrading(rows){
       function activateTabFacGroup(label){
         var i = tabFacIndexByLabel(label);
         if (i < 0) return;
-        var f = TAB_FACS[i];
-        var keys = Array.isArray(f[1]) ? f[1] : [f[1]];
-        applyTabMapSelection("f" + i, keys, f[0], f[2] + " ― 公式ページで場所を確認できます", false);
+        applyFacilitySelection(TAB_FACS[i], "f" + i, false);
       }
       /* ---------- 設備名でも検索（教室番号と同じ入力欄） ----------
          設備は TAB_FACS が正本。まず設備名＋言い換え（トイレ／コンビニ／
@@ -11710,17 +11814,13 @@ function __splitGrading(rows){
          ある中央図書館）で候補が膨らまないようにする。 */
       function facExtraWords(f){
         var n = f[0];
-        if (n === "みんなのトイレ") return "トイレ バリアフリートイレ 多目的トイレ wc お手洗い";
-        if (n === "学生食堂") return "食堂 学食 ランチ ごはん";
-        if (n.indexOf("LEOC") === 0) return "食堂 学食 ランチ ごはん レオック";
-        if (n.indexOf("S-Café") === 0 || n.indexOf("9Cafe") === 0) return "カフェ コーヒー cafe かふぇ";
-        if (n === "購買・キャンパスストア") return "購買 ストア 売店 ショップ 文具 本屋";
-        if (n === "セブン-イレブン") return "コンビニ セブンイレブン セブン seven";
-        if (n === "中央図書館") return "図書館 ライブラリ 本 としょかん";
-        if (n.indexOf("ウェルネス") === 0) return "健康 ウェルネス 保健 医務";
-        if (n === "AED") return "aed 救命 除細動器 えーいーでぃー";
-        if (n.indexOf("コピー機") === 0) return "コピー 印刷 プリント 複合機";
-        if (n === "優先駐車場") return "駐車場 パーキング 車 くるま";
+        if (n.indexOf("保健室") === 0) return "保健室 医務室 健康相談 学生相談室 そうだん";
+        if (n.indexOf("教務係") === 0) return "教務係 学生係 窓口 事務 証明書";
+        if (n.indexOf("図書館") === 0) return "図書館 ライブラリ 本 としょかん";
+        if (n === "レストラン野呂" || n === "食堂（呉）") return "食堂 学食 ランチ ごはん レストラン";
+        if (n === "陽だまりレストラン") return "食堂 学食 ランチ カフェ レストラン";
+        if (n === "証明書自動発行機") return "証明書 発行機";
+        if (n.indexOf("AED") === 0) return "aed 救命 除細動器 えーいーでぃー";
         return "";
       }
       function facilityCandidatesFor(raw){
@@ -11739,11 +11839,31 @@ function __splitGrading(rows){
         });
         return byDesc;
       }
+      /* 設備の選択：キャンパスで分岐する。東広島は #tabmap-stage の枠、
+         呉は #tabmap-stage-mejiro の枠（data-bldg）を光らせる。 */
+      function applyKureMapSelection(keys, name, sub){
+        if (tabMapCampus !== "mejiro") setTabMapCampus("mejiro");
+        tabMejiroSel = null;
+        document.querySelectorAll("#tabmap-stage-mejiro .map-hl").forEach(function(g){
+          g.classList.toggle("hit", keys.indexOf(g.getAttribute("data-bldg")) >= 0);
+        });
+        document.querySelectorAll("#tabmap-mejiro-bldgs [data-tmbldg-btn], #tabmap-mejiro-facs [data-tmfac-btn]").forEach(function(b){ b.classList.remove("on"); });
+        var st = document.getElementById("tabmap-mejiro-status");
+        if (st) st.innerHTML = "<b>" + esc(name) + "</b> ― " + esc(sub);
+        requestAnimationFrame(function(){
+          var fr = document.querySelector("#tabmap-pane-mejiro .map-frame");
+          if (fr) fr.scrollIntoView({ block:"center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+      }
+      function applyFacilitySelection(f, id, scroll){
+        var keys = Array.isArray(f[1]) ? f[1] : [f[1]];
+        if (f[3] === "KU"){ applyKureMapSelection(keys, f[0], f[2]); return; }
+        if (tabMapCampus !== "yotsuya") setTabMapCampus("yotsuya");
+        applyTabMapSelection(id, keys, f[0], f[2], scroll);
+      }
       function applyFacilitySearch(item){
         var f = item.f, i = item.i;
-        if (tabMapCampus !== "yotsuya") setTabMapCampus("yotsuya");
-        if (Array.isArray(f[1])) applyTabMapSelection("f" + i, f[1], f[0], f[2] + " ― 公式ページで場所を確認できます", true);
-        else applyTabMapSelection("f" + i, [f[1]], f[0], f[2] + " ― 公式ページで場所を確認できます", true);
+        applyFacilitySelection(f, "f" + i, true);
         var st = document.getElementById("tabmap-room-status");
         if (st){ st.textContent = "見つかりました：" + f[0] + "（" + f[2] + "）"; st.className = "tabmap-room-status ok"; }
       }
@@ -11768,20 +11888,15 @@ function __splitGrading(rows){
         var s = normalizeRoomQuery(raw);
         if (!s) return { err:"empty" };
         if (s.indexOf("呉") >= 0){
-          var rest = s.replace(/呉/g, "").replace(/呉/g, "");
-          var mb = rest.match(/([12])号館/) || rest.match(/([12])-(\d{3})/) || rest.match(/^([12])(\d{3})$/);
+          var rest = s.replace(/呉/g, "").replace(/キャンパス/g, "");
+          var mb = rest.match(/([123567])号館/) || rest.match(/^([123567])(\d)(\d{2})$/);
           if (!mb) return { err:"mejiro-nobldg" };
-          var mf = mb[2] ? parseInt(mb[2].charAt(0), 10) : null;
-          return { mejiro:"m" + mb[1], bldgNum:mb[1], floor:mf, roomNum:mb[2] || null };
+          var mf = mb[2] ? parseInt(mb[2], 10) : null;
+          return { mejiro:"k" + mb[1], bldgNum:mb[1], floor:mf, roomNum:mb[3] || null };
         }
-        var t = s.replace(/2号館/g, "紀").replace(/2号館/g, "紀");
-        t = t.replace(/^(\d{1,2}|紀)号館-?/, "$1-");
+        var t = s.replace(/^(\d{1,2})号館/, "$1");
         var p = parseRoomToken(t);
         if (p) return { parsed:p, token:t };
-        var m = t.match(/^(\d{1,2})(\d{3})$/);
-        if (m){ var t2 = m[1] + "-" + m[2]; p = parseRoomToken(t2); if (p) return { parsed:p, token:t2 }; }
-        var mk = t.match(/^紀(\d{3})$/);
-        if (mk){ var t3 = "旧-" + mk[1]; p = parseRoomToken(t3); if (p) return { parsed:p, token:t3 }; }
         return { err:"format" };
       }
       function clearTabRoomHighlight(){
@@ -11807,7 +11922,7 @@ function __splitGrading(rows){
         var seen = {}, out = [];
         function pushParsed(p){ if (p && !seen[p.token]){ seen[p.token] = 1; out.push(p); } }
         function pushRoomText(txt){
-          (String(txt || "").match(/(\d{1,2}|紀)-\d{3}/g) || []).forEach(function(tok){ pushParsed(parseRoomToken(tok)); });
+          (String(txt || "").match(/\d{3,4}/g) || []).forEach(function(tok){ pushParsed(parseRoomToken(tok)); });
         }
         COURSES.forEach(function(c){
           roomsOfCourse(c, c.room).forEach(pushParsed);
@@ -11892,9 +12007,9 @@ function __splitGrading(rows){
           }
         }
         var r = preR;
-        if (r.err === "empty"){ fail("窓口や設備名を入力してください（例：保健室、教務係）。"); return; }
-        if (r.err === "format"){ fail("見つかりませんでした。公式で場所を確認できた窓口（保健室・学生相談室・教務係・学生係）だけを入れています。教室番号の体系は公式で確認できていないため、番号から建物は出していません。"); return; }
-        if (r.err === "mejiro-nobldg"){ fail("呉は建物も入れてください（例：呉 1-101）。"); return; }
+        if (r.err === "empty"){ fail("教室番号や設備名を入力してください（例：142、1301、保健室、図書館）。"); return; }
+        if (r.err === "format"){ fail("見つかりませんでした。教室番号（東広島は3桁・呉は4桁）か、設備名で探してください。"); return; }
+        if (r.err === "mejiro-nobldg"){ fail("呉は号館も入れてください（例：呉 1号館、呉1301）。"); return; }
         if (r.mejiro){
           if (tabMapCampus !== "mejiro") setTabMapCampus("mejiro");
           if (tabMejiroSel !== r.mejiro) setTabMejiroBldg(r.mejiro);
@@ -11910,9 +12025,15 @@ function __splitGrading(rows){
           return;
         }
         var p = r.parsed;
+        if (p.campus === "KU"){
+          applyKureMapSelection([p.key], p.label, "教室番号 " + r.token);
+          st.textContent = "見つかりました：" + p.label;
+          st.className = "tabmap-room-status ok";
+          return;
+        }
         var known = TAB_BLDGS.some(function(b){ return b[0] === p.key; });
         if (!known){
-          fail(p.key === "ki" ? "2号館は見つかりませんでした。" : p.key + "号館はこのマップに見つかりませんでした。");
+          fail("その建物はこのマップに見つかりませんでした。");
           return;
         }
         if (tabMapCampus !== "yotsuya") setTabMapCampus("yotsuya");
@@ -11925,7 +12046,7 @@ function __splitGrading(rows){
         var sub = document.getElementById("tabmap-target-sub");
         if (room && sub){
           room.textContent = p.label;
-          sub.textContent = "教室番号 " + r.token + " ― 公式ページで場所を確認できます";
+          sub.textContent = "教室番号 " + r.token;
         }
         var ki = document.getElementById("tabmap-ki-note");
         if (ki) ki.hidden = p.key !== "ki";
@@ -11964,7 +12085,7 @@ function __splitGrading(rows){
         var st = document.getElementById("tabmap-mejiro-status");
         if (st){
           if (tabMejiroSel && MEJIRO_INFO[tabMejiroSel]) st.innerHTML = MEJIRO_INFO[tabMejiroSel];
-          else st.textContent = "キャンパスと窓口の場所を出しています。建物マップは公式ページを特定できていないため入れていません。";
+          else st.textContent = "建物を選ぶと、マップ上で場所に枠が表示されます。";
         }
       }
       /* tab full-screen zoom — same pattern as the sheet's openMapFull,
@@ -12006,6 +12127,14 @@ function __splitGrading(rows){
         if (zom) zom.addEventListener("click", function(){ openTabMapFull(document.getElementById("tabmap-stage-mejiro")); });
         document.querySelectorAll("#tabmap-mejiro-bldgs [data-tmbldg-btn]").forEach(function(b){
           b.addEventListener("click", function(){ setTabMejiroBldg(b.getAttribute("data-tmbldg-btn")); });
+        });
+        document.querySelectorAll("#tabmap-mejiro-facs [data-tmfac-btn]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var label = b.getAttribute("data-tmfac-btn");
+            var f = null;
+            TAB_FACS.forEach(function(x){ if (x[0] === label) f = x; });
+            if (f) applyFacilitySelection(f, "tmfac:" + label, true);
+          });
         });
         var close = document.getElementById("tabmap-full-close");
         if (close) close.addEventListener("click", function(){ document.getElementById("tabmap-full").classList.remove("on"); });
@@ -12852,7 +12981,7 @@ function __splitGrading(rows){
       }
       /* ---------- 締切リマインド（全課題・前日＋当日）2026-12-09 ----------
          利用者が課題タブのスイッチで ON にしたときだけ、全ての未完了課題
-         （手入力・iCal連携とも）に「前日」と「当日」の2件のローカル通知を
+         （手入力の課題）に「前日」と「当日」の2件のローカル通知を
          端末内だけで予約する。サーバー送信は一切しない（プッシュ全廃のまま）。
          既存の課題ごとリマインド（remindKind）とは別系統で、通知IDの
          オフセット帯（50000〜99999）を分けて衝突を避ける。予約・取消は
@@ -12860,7 +12989,7 @@ function __splitGrading(rows){
          追加・編集・削除・完了の各同期点に自動で追随する。
          発火時刻：締切に時刻がある課題は 前日＝締切の24時間前、当日＝
          締切の3時間前。締切が 23:59 の課題は「その日中」が締切という
-         このアプリの慣例（新規課題の既定時刻・iCal の日付のみ取込は
+         このアプリの慣例（新規課題の既定時刻は
          23:59 になる）として日付のみ扱いにし、前日＝前日の21:00、
          当日＝当日の9:00 とする。発火時刻が過去のものは予約しない。 */
       var TASK_REMIND_ALL_KEY = "hiroshima-kokusai-mikata-taskremindall-v1";
@@ -13543,7 +13672,7 @@ function __splitGrading(rows){
               ? "友だちリストの読み込みに失敗しました。通信環境を確認して、スイッチを押すと読み込み直します。"
               : (!friendsLoaded && window.__fbAccount
                 ? "友だちリストを読み込めていません。スイッチを押すと読み込み直します。"
-                : "時間割の共有はまだ未対応です。"))
+                : "友だちと時間割を共有するにはログインが必要です。マイページのアカウント欄からログインしてください。"))
             : (shareMaster
             ? "共有はオンです。友達ごとに「共有する／しない」は、友だちの行を開いた先の画面で一人ずつ切り替えられます。"
             : "いまは共有オフです。どの友達にも、あなたの時間割は表示されません。");
@@ -13634,7 +13763,7 @@ function __splitGrading(rows){
         if (!FRIENDS.length){
           /* 友だちが居ない／読み込めていないときに無言で何もしない、をやめる。
              理由をトーストで見せ、ログイン中なら読み込み直す。 */
-          if (!window.__fbAccount){ showSylToast("時間割の共有はまだ未対応です（ログインがありません）"); return; }
+          if (!window.__fbAccount){ showSylToast("時間割の共有はログインすると使えます。マイページのアカウント欄からログインしてください"); return; }
           showSylToast("友だちリストを読み込み直しています…");
           if (typeof window.__fbRefreshFriends === "function"){ try { window.__fbRefreshFriends(); } catch (e) {} }
           renderShareUI();
@@ -14076,7 +14205,7 @@ function __splitGrading(rows){
       function renderFriendSuggestions(box){
         if (!box) return;
         if (!window.__fbAccount){
-          box.innerHTML = '<p class="cand-none">友だちの検索・追加はまだ未対応です（ログインがありません）。</p>';
+          box.innerHTML = '<p class="cand-none">友だちの検索・追加はログインすると使えます。マイページのアカウント欄から「Googleでログイン」してください。</p>';
           return;
         }
         if (SUGGESTIONS){ paintSuggestions(box, SUGGESTIONS); return; }
@@ -14212,7 +14341,7 @@ function __splitGrading(rows){
           });
           return;
         }
-        box.innerHTML = '<p class="cand-none">友だちの検索・追加はまだ未対応です（ログインがありません）。</p>';
+        box.innerHTML = '<p class="cand-none">友だちの検索・追加はログインすると使えます。マイページのアカウント欄から「Googleでログイン」してください。</p>';
       }
       var friendIdGo = document.getElementById("friend-id-go");
       if (friendIdGo) friendIdGo.addEventListener("click", searchFriends);
@@ -14485,7 +14614,7 @@ function __splitGrading(rows){
           if (!FRIENDS.length){
             var p = document.createElement("p");
             p.className = "cand-none";
-            p.textContent = "友だちと時間割の共有はまだ未対応です（ログインがありません）。";
+            p.textContent = "まだ友だちがいません。「友だちを追加」から @ID で検索して追加できます。";
             card.appendChild(p);
           }
           FRIENDS.forEach(function(f){ card.appendChild(buildFriendRow(f)); });
@@ -15695,7 +15824,7 @@ function __splitGrading(rows){
           return '<div class="task-row tk2-row' + (t.done ? " is-done" : "") + '" data-task-id="' + t.id + '">' +
             '<button type="button" class="task-main tk2-main" data-task-open="' + t.id + '" aria-label="' + esc(t.title) + 'を編集">' +
               '<span class="tk2-texts">' +
-                '<span class="task-name tk2-name">' + esc(t.title) + "</span>" + (t.category === "test" ? '<span class="tk2-test-badge">テスト</span>' : "") + (t.src === "ical" ? '<span class="tk2-ical-badge">連携</span>' : "") + (t.repeat === "weekly" ? '<span class="tk2-rep-badge">毎週</span>' : "") +
+                '<span class="task-name tk2-name">' + esc(t.title) + "</span>" + (t.category === "test" ? '<span class="tk2-test-badge">テスト</span>' : "") + (t.repeat === "weekly" ? '<span class="tk2-rep-badge">毎週</span>' : "") +
                 (t.course ? '<span class="tk2-course">' + esc(t.course) + "</span>" : "") +
                 (t.memo ? '<span class="tk2-memo">' + esc(t.memo) + "</span>" : "") +
                 (t.remindAt ? '<span class="task-bell">' + BELL_SVG + esc(fmtShortDT(t.remindAt)) + (t.remindKind !== "custom" && t.remindLabel ? "（" + esc(t.remindLabel) + "）" : "") + "</span>" : "") +
@@ -16081,284 +16210,6 @@ function __splitGrading(rows){
         document.getElementById("sheet-task").classList.remove("on");
         renderTasks(); refreshSched();
       });
-      /* ===== カレンダー連携（iCal URL 取込）2026-12-09 =====
-         LMS などの LMS が発行する個人用カレンダーエクスポートURL
-         （.ics フィード）を課題タブに貼ると、締切イベントが課題として
-         自動表示される（他大学の学生アプリで実績のある方式）。
-         ID・パスワード・トークンは一切扱わない。URL は端末内の
-         localStorage（アカウント別キー）にのみ保存し、サーバーへは
-         送らない（通信は貼られた URL への GET のみ）。
-         連携由来の課題は src:"ical" と feedUid を持ち、再取得のたびに
-         UID で突き合わせて丸ごと差し替える（完了状態と id は引き継ぐ）。
-         手入力の課題（src なし）には一切触れない。 */
-      var ICAL_LS_KEY = "hiroshima-kokusai-mikata-ical-v1";
-      var ICAL_AUTO_MS = 60000; /* 自動更新の最小間隔（round47：課題タブを開くたび自動更新。連打・多重取得防止に前回試行から60秒だけ空ける） */
-      var icalBusy = false;
-      function icalStoreKey(){ return __fsUid ? ICAL_LS_KEY + "::" + __fsUid : ICAL_LS_KEY; }
-      function icalLoadCfg(){
-        try { var s = localStorage.getItem(icalStoreKey()); if (s){ var o = JSON.parse(s); if (o && typeof o.url === "string") return { url: o.url, last: o.last || 0, attempt: o.attempt || 0 }; } } catch (e) {}
-        return { url: "", last: 0, attempt: 0 };
-      }
-      function icalSaveCfg(o){ try { localStorage.setItem(icalStoreKey(), JSON.stringify(o)); } catch (e) {} }
-      function icalHttpPlugin(){
-        try {
-          var cap = window.Capacitor;
-          if (!cap) return null;
-          if (typeof cap.isNativePlatform === "function" && !cap.isNativePlatform()) return null;
-          if (!cap.Plugins || !cap.Plugins.CapacitorHttp) return null;
-          var p = cap.Plugins.CapacitorHttp;
-          if (typeof p.request !== "function") return null;
-          return p;
-        } catch (e) { return null; }
-      }
-      function icalFetchText(url){
-        var plugin = icalHttpPlugin();
-        if (plugin){
-          return plugin.request({ url: url, method: "GET" }).then(function(r){
-            if (!r || typeof r.status !== "number") throw new Error("bad response");
-            if (r.status < 200 || r.status >= 300) throw new Error("HTTP " + r.status);
-            if (typeof r.data === "string") return r.data;
-            return r.data == null ? "" : String(r.data);
-          });
-        }
-        return fetch(url, { credentials: "omit" }).then(function(r){
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        });
-      }
-      function icalUnescapeText(s){
-        return String(s == null ? "" : s).replace(/\\n/gi, " ").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\");
-      }
-      /* iCalendar の日時を ms に変換。Z は UTC、TZID 指定や浮動時刻は
-         端末のローカル時刻として解釈する（LMS の書き出しは通常 UTC）。
-         日付のみの場合はその日の 23:59 を締切として扱う。 */
-      function icalParseDT(v){
-        if (!v) return null;
-        v = String(v).trim();
-        var m = v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);
-        if (m){
-          if (m[7]) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
-          return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime();
-        }
-        m = v.match(/^(\d{4})(\d{2})(\d{2})$/);
-        if (m) return new Date(+m[1], +m[2] - 1, +m[3], 23, 59).getTime();
-        var d = Date.parse(v);
-        return isNaN(d) ? null : d;
-      }
-      function icalParseRRule(s){
-        var o = {};
-        String(s || "").split(";").forEach(function(kv){
-          var p = kv.split("="); if (p.length === 2) o[p[0].toUpperCase()] = p[1];
-        });
-        return o;
-      }
-      /* RRULE を [fromMs, toMs] の範囲で展開する（DAILY/WEEKLY/MONTHLY/
-         YEARLY、INTERVAL・COUNT・UNTIL に対応。BYDAY 等は未対応で、
-         その場合は開始曜日のまま繰り返す）。 */
-      function icalExpand(ev, fromMs, toMs){
-        var occ = [];
-        var rr = ev.rrule;
-        if (!rr || !rr.FREQ){ if (ev.start >= fromMs && ev.start <= toMs) occ.push(ev.start); return occ; }
-        var freq = String(rr.FREQ).toUpperCase();
-        if (["DAILY", "WEEKLY", "MONTHLY", "YEARLY"].indexOf(freq) < 0){ if (ev.start >= fromMs && ev.start <= toMs) occ.push(ev.start); return occ; }
-        var interval = Math.max(1, parseInt(rr.INTERVAL || "1", 10) || 1);
-        var count = rr.COUNT ? (parseInt(rr.COUNT, 10) || 0) : 0;
-        var until = rr.UNTIL ? icalParseDT(rr.UNTIL) : null;
-        var d0 = new Date(ev.start);
-        for (var step = 0; step < 400; step++){
-          if (count && step >= count) break;
-          var d = new Date(d0.getTime());
-          if (step > 0){
-            if (freq === "DAILY") d.setDate(d.getDate() + interval * step);
-            else if (freq === "WEEKLY") d.setDate(d.getDate() + 7 * interval * step);
-            else if (freq === "MONTHLY") d.setMonth(d.getMonth() + interval * step);
-            else d.setFullYear(d.getFullYear() + interval * step);
-          }
-          var ms = d.getTime();
-          if (until !== null && ms > until) break;
-          if (ms > toMs) break;
-          if (ms >= fromMs) occ.push(ms);
-          if (occ.length >= 120) break;
-        }
-        return occ;
-      }
-      function icalParse(text){
-        var raw = String(text || "").replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "").replace(/\r/g, "\n");
-        var lines = raw.split("\n");
-        var events = [], cur = null;
-        function flush(){
-          if (!cur) return;
-          var start = icalParseDT(cur.dtstart);
-          if (start !== null && cur.uid){
-            events.push({ uid: cur.uid, title: icalUnescapeText(cur.summary || "").trim() || "（無題の課題）", start: start, rrule: cur.rrule ? icalParseRRule(cur.rrule) : null, cats: cur.cats || "", text: [cur.summary || "", cur.desc || "", cur.cats || ""].join("\n") });
-          }
-          cur = null;
-        }
-        lines.forEach(function(line){
-          if (line === "BEGIN:VEVENT"){ cur = { uid: "", summary: "", desc: "", cats: "", dtstart: "", rrule: "" }; return; }
-          if (line === "END:VEVENT"){ flush(); return; }
-          if (!cur) return;
-          var ci = line.indexOf(":");
-          if (ci < 0) return;
-          var name = line.slice(0, ci).split(";")[0].toUpperCase();
-          var val = line.slice(ci + 1);
-          if (name === "UID") cur.uid = val.trim();
-          else if (name === "SUMMARY") cur.summary = val;
-          else if (name === "DESCRIPTION") cur.desc = val;
-          else if (name === "CATEGORIES") cur.cats = val;
-          else if (name === "DTSTART") cur.dtstart = val;
-          else if (name === "RRULE") cur.rrule = val;
-        });
-        flush();
-        return events;
-      }
-      /* SUMMARY / DESCRIPTION / CATEGORIES の中に時間割の科目名が
-         含まれていれば、その授業に紐付ける（最長一致を優先）。 */
-      function icalMatchCourse(text){
-        var best = null;
-        try {
-          IN_TT.forEach(function(code){
-            var c = byCode(code);
-            if (!c) return;
-            var title = dispTitle(c);
-            if (title && text.indexOf(title) >= 0 && (!best || title.length > best.name.length)) best = { name: title, code: code };
-          });
-        } catch (e) {}
-        return best;
-      }
-      /* LMS の出欠セッションは課題ではないので取り込まない。タイトルが
-         「出欠」そのもの、または区切り付きで先頭/末尾に「出欠」が来るもの、
-         および CATEGORIES に attendance を持つものを対象にする（レポートや
-         小テスト等の本物の締切は落とさない）。icalApplyEvents は ical 由来の
-         課題を毎回作り直すため、既に取り込まれている出欠項目も次の更新で
-         消える。手動の課題（src !== "ical"）には一切触れない。 */
-      function icalIsAttendance(ev){
-        var t = String(ev.title || "").trim();
-        if (t === "出欠") return true;
-        if (/^出欠[\s:：・\-ー―]/.test(t) || /[\s:：・\-ー―]出欠$/.test(t)) return true;
-        var cats = String(ev.cats || "").split(",");
-        for (var i = 0; i < cats.length; i++){ if (cats[i].trim().toLowerCase() === "attendance") return true; }
-        return false;
-      }
-      function icalApplyEvents(events){
-        var now = Date.now();
-        var fromMs = now - 45 * 86400000, toMs = now + 240 * 86400000;
-        var prev = {};
-        tasks.forEach(function(t){ if (t.src === "ical" && t.feedUid) prev[t.feedUid] = t; });
-        var seen = {}, fresh = [];
-        events.forEach(function(ev){
-          if (icalIsAttendance(ev)) return;
-          icalExpand(ev, fromMs, toMs).forEach(function(ms){
-            var key = ev.rrule ? ev.uid + "@" + ms : ev.uid;
-            if (seen[key]) return;
-            seen[key] = 1;
-            var old = prev[key];
-            var m = icalMatchCourse(ev.text);
-            var title = ev.title;
-            if (m && title.indexOf(m.name) === 0){
-              var stripped = title.slice(m.name.length).replace(/^[\s:：・\-ー―]+/, "");
-              if (stripped) title = stripped;
-            }
-            fresh.push({ id: old ? old.id : taskSeq++, title: title, course: m ? m.name : "", courseCode: m ? m.code : "", category: "task", due: ms, done: old ? !!old.done : false, todayPick: old ? !!old.todayPick : false, memo: "", color: "normal", remindKind: "none", remindAt: null, remindLabel: "", src: "ical", feedUid: key });
-          });
-        });
-        tasks = tasks.filter(function(t){ return t.src !== "ical"; }).concat(fresh);
-        return fresh.length;
-      }
-      function icalSetMsg(msg){ var el = document.getElementById("ical-msg"); if (el) el.textContent = msg || ""; }
-      function icalSyncUi(){
-        var cfg = icalLoadCfg();
-        var inp = document.getElementById("ical-url");
-        if (inp && document.activeElement !== inp) inp.value = cfg.url || "";
-        var rm = document.getElementById("ical-remove"); if (rm) rm.hidden = !cfg.url;
-        var card = document.getElementById("ical-card");
-        if (card) {
-          card.classList.toggle("linked", !!cfg.url);
-          /* 連携済みで課題が取り込めたらカードは課題タブの一番下へ
-             （round47 本人指示：実際の課題を先に見せる）。未連携・
-             取り込み0件（エラー確認が要る状態）は従来どおり上部。
-             DOM 移動のみでリスナーは保持される。 */
-          var imported = false;
-          try { imported = tasks.some(function(t){ return t.src === "ical"; }); } catch (e) {}
-          var view = document.getElementById("view-task");
-          var trem = document.getElementById("trem-card");
-          if (view && cfg.url && imported) {
-            if (card.parentNode !== view || card !== view.lastElementChild) view.appendChild(card);
-          } else if (view && trem && card.parentNode === view && trem.parentNode === view) {
-            if (card.nextElementSibling !== document.getElementById("trem-style") && card.nextElementSibling !== trem) {
-              view.insertBefore(card, document.getElementById("trem-style") || trem);
-            }
-          }
-        }
-      }
-      function icalRefresh(manual){
-        var cfg = icalLoadCfg();
-        if (!cfg.url){ if (manual) icalSetMsg("先にカレンダーのURLを貼り付けてください。"); return; }
-        if (icalBusy) return;
-        icalBusy = true;
-        cfg.attempt = Date.now();
-        icalSaveCfg(cfg);
-        icalFetchText(cfg.url).then(function(text){
-          if (!/BEGIN:VCALENDAR/.test(text)) throw new Error("not-ical");
-          var n = icalApplyEvents(icalParse(text));
-          cfg.last = Date.now();
-          icalSaveCfg(cfg);
-          if (typeof __save === "function") __save();
-          renderTasks(); refreshSched(); syncTaskNotifs();
-          if (manual && !n) icalSetMsg("締切イベントは見つかりませんでした。エクスポートの期間やURLを確認してください。");
-          else if (manual) icalSetMsg("");
-        }).catch(function(){
-          if (manual) icalSetMsg("取得できませんでした。URLが正しいか、通信環境を確認してください。Web版ではブラウザの制限で取得できないことがあります。その場合はアプリ版でお試しください。");
-        }).then(function(){ icalBusy = false; icalSyncUi(); });
-      }
-      /* 自動更新：起動時と課題タブ表示時に呼ばれる（round47：手動更新
-         ボタンは廃止し、課題タブを開くたび自動で取り込む）。前回の試行
-         （成功・失敗とも）から ICAL_AUTO_MS（60秒）以上経っていなければ
-         何もしない。自動更新はメッセージを一切出さない（失敗しても
-         静かに諦める。連携直後の保存時だけ結果・エラーを表示する）。 */
-      function icalAutoRefresh(){
-        var cfg = icalLoadCfg();
-        if (!cfg.url || icalBusy) return;
-        var lastTry = Math.max(cfg.last || 0, cfg.attempt || 0);
-        if (Date.now() - lastTry <= ICAL_AUTO_MS) return;
-        icalRefresh(false);
-      }
-      function icalOnTaskViewOpen(){
-        icalSyncUi();
-        icalAutoRefresh();
-      }
-      (function(){
-        var toggle = document.getElementById("ical-toggle");
-        var body = document.getElementById("ical-body");
-        if (toggle && body) toggle.addEventListener("click", function(){
-          body.hidden = !body.hidden;
-          toggle.classList.toggle("open", !body.hidden);
-          toggle.setAttribute("aria-expanded", body.hidden ? "false" : "true");
-          if (!body.hidden) icalSyncUi();
-        });
-        var save = document.getElementById("ical-save");
-        if (save) save.addEventListener("click", function(){
-          var inp = document.getElementById("ical-url");
-          var url = inp ? inp.value.trim() : "";
-          if (!url){ icalSetMsg("URLを入力してください。"); return; }
-          if (!/^https?:\/\/.+/i.test(url) || url.indexOf(" ") >= 0){ icalSetMsg("URLの形式が正しくありません。カレンダーの公開URL（iCal）を、そのまま貼り付けてください。"); return; }
-          var cfg = icalLoadCfg(); cfg.url = url; cfg.last = 0; icalSaveCfg(cfg);
-          icalSyncUi();
-          icalRefresh(true);
-        });
-        var rm = document.getElementById("ical-remove");
-        if (rm) rm.addEventListener("click", function(){
-          icalSaveCfg({ url: "", last: 0 });
-          tasks = tasks.filter(function(t){ return t.src !== "ical"; });
-          if (typeof __save === "function") __save();
-          renderTasks(); refreshSched(); syncTaskNotifs();
-          icalSetMsg("");
-          icalSyncUi();
-        });
-        /* 起動時：保存済みURLがあり、前回取得から時間が経っていれば静かに更新する */
-        setTimeout(function(){ icalAutoRefresh(); }, 5000);
-      })();
-
       /* 長押しメニュー（課題B2）のボタン処理 */
       document.getElementById("taskmenu-edit").addEventListener("click", function(){
         if (taskMenuId === null) return;
@@ -16518,7 +16369,7 @@ function __splitGrading(rows){
         if (id === "view-syl"){ try { __ensureLight().catch(function(){}); } catch(e){} try { renderSyl(); } catch(e){} }
         if (id === "view-reg"){ try { if (window.__ensureRegplan) window.__ensureRegplan().catch(function(){}); } catch(e){} }
         if (id === "view-review"){ try { __ensureLight().catch(function(){}); } catch(e){} }
-        if (id === "view-task"){ try { __ensureLight().catch(function(){}); } catch(e){} try { icalOnTaskViewOpen(); } catch(e){} try { taskRemindSyncUi(); } catch(e){} }
+        if (id === "view-task"){ try { __ensureLight().catch(function(){}); } catch(e){} try { taskRemindSyncUi(); } catch(e){} }
         layoutTabPill();
       }
       document.querySelectorAll(".tabbar button").forEach(function(b){
@@ -16565,7 +16416,7 @@ function __splitGrading(rows){
           }
         });
       });
-      var SOUDAN_ITEMS = [{"dkey": "gakuji", "desk": "履修・学籍・成績", "place": "教務係は東広島2号館2階／呉1号館1階です", "how": "正式な履修登録と休講・教室変更は大学のシステムが正本です。窓口の受付時間は公式で確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html", "link": "窓口業務取り扱い（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "gakusei", "desk": "学生生活・奨学金", "place": "学生係は東広島2号館2階／呉1号館1階です", "how": "場所は教務係と同じ窓口です。受付時間は公式で確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html", "link": "窓口業務取り扱い（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "counsel", "desk": "学生相談室", "place": "東広島は保健室1号館2階、呉は1号館2階保健室の隣りです（月〜土9:00〜17:00、土曜は月1回）", "how": "予約のしかたは公式ページで確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/clinic/consultation.html", "link": "学生相談室（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "health", "desk": "保健室", "place": "両キャンパスにあります", "how": "開室時間は公式ページで確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/clinic/health/", "link": "保健室（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "nandemo", "desk": "どこに聞けばいいか分からないとき", "place": "キャンパス別の事務組織一覧があります", "how": "このアプリには公式で確認できた窓口だけを入れています。図書館・キャリア支援の個別ページは特定できていないため、推測のリンクは置いていません。", "url": "http://www.hirokoku-u.ac.jp/contact/index.html", "link": "お問い合わせ（公式）を開く", "sub": "", "subLink": ""}];
+      var SOUDAN_ITEMS = [{"dkey": "gakuji", "desk": "履修・学籍・成績", "place": "教務係は東広島2号館2階／呉1号館1階です", "how": "正式な履修登録と休講・教室変更は大学のシステムが正本です。窓口の受付時間は公式で確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html", "link": "窓口業務取り扱い（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "gakusei", "desk": "学生生活・奨学金", "place": "学生係は東広島2号館2階／呉1号館1階です", "how": "場所は教務係と同じ窓口です。受付時間は公式で確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/procedure/office_counter.html", "link": "窓口業務取り扱い（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "counsel", "desk": "学生相談室", "place": "東広島は保健室1号館2階、呉は1号館2階保健室の隣りです（月〜土9:00〜17:00、土曜は月1回）", "how": "予約のしかたは公式ページで確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/clinic/consultation.html", "link": "学生相談室（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "health", "desk": "保健室", "place": "両キャンパスにあります", "how": "開室時間は公式ページで確認してください。", "url": "https://www.hirokoku-u.ac.jp/student/clinic/health/", "link": "保健室（公式）を開く", "sub": "", "subLink": ""}, {"dkey": "nandemo", "desk": "どこに聞けばいいか分からないとき", "place": "キャンパス別の事務組織一覧があります", "how": "このアプリには公式で確認できた窓口だけを入れています。図書館・キャリア支援の個別ページのリンクは置いていません。", "url": "http://www.hirokoku-u.ac.jp/contact/index.html", "link": "お問い合わせ（公式）を開く", "sub": "", "subLink": ""}];
       var SOUDAN_DESKS = {"gakuji": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "advisor": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "global": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "gakusei": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "career": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "health": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "counsel": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "special": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "harass": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}, "nandemo": {"hours": "受付時間は公式ページで確認してください", "ranges": null, "neutral": "公式で確認"}};
       function soudanStatus(key){
         var d = SOUDAN_DESKS[key]; if (!d) return null;
@@ -19075,7 +18926,7 @@ function __splitGrading(rows){
           return;
         }
         if (!window.__fbAccount){
-          body.innerHTML = '<p class="adm-note">運営への連絡・要望はまだ未対応です（ログインと送信の基盤がありません）。科目データの誤りは、公式シラバスと教務係の案内が正本です。</p>';
+          body.innerHTML = '<p class="adm-note">運営への連絡・要望はログインすると送れます。マイページのアカウント欄からログインしてください。科目データの誤りは、公式シラバスと教務係の案内が正本です。</p>';
           return;
         }
         var h = '<div><div class="adm-sec-t">運営への連絡・要望</div><div class="adm-form">' +
@@ -19507,7 +19358,7 @@ function __splitGrading(rows){
          スナップショットの有効性は、保存元とのバイト一致ではなく
          「時間割データの版数」で判定する。版数は時間割に関係する状態
          （配置 PLACED＋配置順 PLACESEQ＋日付つき変更 dateOv＋学期）だけ
-         から決定的に導出し、課題・設定・iCal 等の無関係な変更では
+         から決定的に導出し、課題・設定等の無関係な変更では
          変わらない。tt-snap-boot 側も localStorage の fullstate から
          同じ式で再計算する（式を一致させてある）。 */
       function __ttCanonical(placed, pseq, dateOv, term){
