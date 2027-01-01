@@ -45,6 +45,28 @@ else
   fi
 fi
 
+# GoogleService-Info.plist が「フォルダに在るだけ」で pbxproj 未組み込みだと
+# ビルド成果物に入らずログインが丸ごと死ぬ（大妻・芝浦・広島国際 build2 の真因）。
+# ファイル存在ではなく、Resources ビルドフェーズへの組み込み実在で止める。
+PBX="ios/App/App.xcodeproj/project.pbxproj"
+grep -q "GoogleService-Info.plist in Resources" "${PBX}" \
+  || err "project.pbxproj に GoogleService-Info.plist の Resources 組み込みがありません（フォルダ配置だけでは成果物に入りません）"
+grep -q "GoogleService-Info.plist \*/ = {isa = PBXFileReference" "${PBX}" \
+  || err "project.pbxproj に GoogleService-Info.plist の PBXFileReference がありません"
+# AppDelegate が生成テンプレのままだと Google ログインの戻り URL が処理されず
+# サインインが完了しない（@capacitor-firebase/authentication の要件）。
+grep -q "ApplicationDelegateProxy.shared.application" ios/App/App/AppDelegate.swift \
+  || err "AppDelegate.swift に open URL の ApplicationDelegateProxy 転送がありません（生成テンプレのままは禁止）"
+# マップ画像は sync-www.sh のコピー対象に入っていないと CI で www/ から消え、
+# 実機マップが壊れた画像になる（広島国際 build2 の真因）。一覧と実物の両方を見る。
+for f in map-higashihiroshima.jpg map-kure.jpg; do
+  grep -q "${f}" sync-www.sh || err "sync-www.sh のコピー対象に ${f} がありません"
+  [ -f "www/${f}" ] || err "www/${f} がありません（sync-www.sh 実行後に確認してください）"
+  if [ -d ios/App/App/public ]; then
+    [ -f "ios/App/App/public/${f}" ] || err "ios/App/App/public/${f} がありません（cap sync 後に確認してください）"
+  fi
+done
+
 for k in NSLocationWhenInUseUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription NSCameraUsageDescription; do
   grep -q "${k}" "${INFO}" || err "Info.plist に ${k} がありません"
 done

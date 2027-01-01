@@ -13,6 +13,7 @@ FILES=(
   index.html terms.html privacy.html firebase-config.js
   categories.js courses-light.js courses-rich-1.js plan-meta.js
   splash.jpg
+  map-higashihiroshima.jpg map-kure.jpg
 )
 missing=0
 for f in "${FILES[@]}"; do

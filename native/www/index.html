@@ -3646,6 +3646,17 @@ html[data-appearance] #view-me, #view-me{ background:transparent !important; }
 .v2-sem-opt:active{ transform:scale(.98); }
 </style>
 <style id="topspace-fix">#view-tt{padding-top:6px !important;}#view-tt .next-strip{margin-top:8px !important;}#view-tt .tt .dh{padding:3px 0 !important;}</style>
+<style id="strip-reserve-fix">
+/* round80（2026-12-21）: 次の授業ストリップ非表示時にセルが伸びる問題。
+   hideStrip が display:none で潰すと占有高 37.11px が .tt-fill の
+   flex:1 グリッドに流れ込み、全時限セルが縦に伸びていた。非表示時は
+   visibility:hidden で場所を確保する（renderNextStrip 側）。その際、
+   空のストリップは本文行が無く padding+border の 16px まで縮むので、
+   表示時の実測高 37.11px（padding 7+7 / border 1×2 / 本文行 21.11）を
+   min-height で保証し、表示・非表示どちらの状態でもグリッド寸法を
+   不変に保つ。上智の実働形をそのまま移植（2026-12-31）。 */
+#view-tt .next-strip{ min-height:37.11px; box-sizing:border-box; }
+</style>
 <style id="week-grid-style">
 #view-day.day-flex > #day-week:not([hidden]){ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
 #week-grid{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; }
@@ -4120,6 +4131,19 @@ html[data-appearance="dark"] .cat-chip.thesis{background:#2B2145;color:#C9B8F2}
        する（boot-gate が解除する。上限はスプラッシュ側3800ms）。
        スナップショットが描けた場合は下で解除する。 */
     window.__ttBootHold = true;
+    /* 起動高速化（2026-12-31、上智 round76 移植）：スナップショットが
+       使えない起動でも、このアカウントの端末内 fullstate（配置＋
+       配置レコード）が完全なら、本編の初回描画（端末内状態からの
+       描画）はスナップショットと同等に信頼できる。boot-gate がその
+       描画を確認した時点でスプラッシュを解除するための旗。uid
+       マーカーが無い（ゲスト）場合は立てない。 */
+    try {
+      var __fsBoot = JSON.parse(localStorage.getItem("hiroshima-kokusai-mikata-fullstate-v1::" + uid) || "null");
+      if (__fsBoot && __fsBoot.placed && Object.keys(__fsBoot.placed).length > 0 &&
+          __fsBoot.placedRecs && Object.keys(__fsBoot.placedRecs).length > 0) {
+        window.__ttLocalStateOk = true;
+      }
+    } catch (e) {}
     var raw = localStorage.getItem(key);
     if (!raw) return;
     var snap = JSON.parse(raw);
@@ -4135,11 +4159,12 @@ html[data-appearance="dark"] .cat-chip.thesis{background:#2B2145;color:#C9B8F2}
       function p2(n){ return (n < 10 ? "0" : "") + n; }
       return mon.getFullYear() + "-" + p2(mon.getMonth() + 1) + "-" + p2(mon.getDate());
     })();
-    if (!snap.wk || snap.wk !== wkNow) {
-      try { window.__bootDiagSnap = { state: "stale", wk: snap.wk || null, codes: (snap.codes || []).length }; } catch (e) {}
-      try { localStorage.removeItem(key); } catch (e) {}
-      return;
-    }
+    /* 週の判定は版数・完全性の後へ回す（上智 round76 移植）：週だけが
+       古くても、版数（配置・配置順・日付つき変更・学期）が一致して
+       いれば時間割の中身は同一なので、週バッジの差し替えは後続の
+       実描画に任せてスナップショットを即時表示する（従来は破棄して
+       約4秒のスプラッシュ保持になっていた＝週替わり月曜の初回起動）。 */
+    var snapWkStale = !snap.wk || snap.wk !== wkNow;
     /* 版数チェック（2026-12-10 step3）：週が合っていても、保存後に
        時間割データ（配置・配置順・日付つき変更・学期）が変わっていれば
        スナップショットは描かずに破棄する。課題など無関係な変更では
@@ -4202,6 +4227,7 @@ html[data-appearance="dark"] .cat-chip.thesis{background:#2B2145;color:#C9B8F2}
       window.__ttBootIncomplete = true;
       return;
     }
+    if (snapWkStale) window.__ttSnapStaleWeek = true;
     window.__ttSnapDv = snap.dv;
     var g = document.getElementById("tt-grid");
     if (!g) return;
@@ -4216,7 +4242,7 @@ html[data-appearance="dark"] .cat-chip.thesis{background:#2B2145;color:#C9B8F2}
     window.__ttBootHold = false;
     window.__ttSnapAt = Date.now();
     if (window.__bootMark) window.__bootMark("snap");
-    try { window.__bootDiagSnap = { state: "applied", wk: snap.wk || null, codes: (snap.codes || []).length }; } catch (e) {}
+    try { window.__bootDiagSnap = { state: snapWkStale ? "applied-stale-week" : "applied", wk: snap.wk || null, codes: (snap.codes || []).length }; } catch (e) {}
     window.__ttSnapUid = uid || "";
     window.__ttSnapCodes = snap.codes || [];
     window.__ttSnapHTML = snap.html;
@@ -4272,6 +4298,9 @@ html[data-appearance="dark"] .cat-chip.thesis{background:#2B2145;color:#C9B8F2}
     mo.observe(g, { childList: true });
     var iv = setInterval(function(){
       if (done) return;
+      /* 週遅れスナップショット（上智 round76 移植）：本編の初回描画
+         （今週の実データ描画）が済んだら、プル完了を待たずにそちらへ渡す。 */
+      if (window.__ttSnapStaleWeek && window.__bootMarks && window.__bootMarks.bootDone) { lift(true); return; }
       if (window.__syncPullDone === true) { lift(true); return; }
       if (window.__fbAccount === null) { lift(true); return; }
       if (window.__fsUid && window.__fsUid !== window.__ttSnapUid) { lift(true); return; }
@@ -5481,7 +5510,7 @@ window.__hearingAvg = function(){ return null; };
                 </div>
                 <p class="src-note" id="tabmap-me-legend" hidden></p>
                 
-              <p class="src-note" style="margin:8px 2px;line-height:1.8">このマップは、大学公式の<b>キャンパスマップ</b>（広島国際大学 健康スポーツ学部サイト掲載）の<b>画像そのもの</b>を使用しています（描き直しではありません）。出典：<a href="https://www.hirokoku-u.ac.jp/health_sports/campus/" target="_blank" rel="noopener">キャンパス（公式）</a>／<a href="https://www.hirokoku-u.ac.jp/access/higashihiroshima.html" target="_blank" rel="noopener">東広島キャンパス アクセス（公式）</a>。授業詳細から開くマップと同じ画像・同じ建物座標を使っています。</p><div class="finder-card">
+              <div class="finder-card">
               <button type="button" class="tabmap-toggle" data-tabmap-toggle aria-expanded="false" aria-controls="tabmap-bldgs-wrap"><span class="tt-title">建物から探す</span><span class="tt-end"><span class="tt-icon" aria-hidden="true">＋</span></span></button>
               <div class="tabmap-collapse" id="tabmap-bldgs-wrap"><div class="tabmap-collapse-in"><div class="map-others" id="tabmap-bldgs"></div></div></div>
               <button type="button" class="tabmap-toggle" data-tabmap-toggle aria-expanded="false" aria-controls="tabmap-facs-wrap"><span class="tt-title">設備から探す</span><span class="tt-end"><span class="tt-icon" aria-hidden="true">＋</span></span></button>
@@ -5530,7 +5559,7 @@ window.__hearingAvg = function(){ return null; };
                 <button type="button" data-tmfac-btn="AED（呉）">AED</button>
               </div>
               <p class="map-mejiro-status" id="tabmap-mejiro-status">建物や設備を選ぶと、マップ上で場所に枠が表示されます。</p>
-              <p class="src-note" style="margin:8px 2px;line-height:1.8">このマップは、大学公式の<b>キャンパスマップ</b>（広島国際大学 薬学部サイト掲載）の<b>画像そのもの</b>を使用しています（描き直しではありません）。出典：<a href="https://www.hirokoku-u.ac.jp/pharm/campus/" target="_blank" rel="noopener">キャンパス（公式）</a>／<a href="https://www.hirokoku-u.ac.jp/access/kure.html" target="_blank" rel="noopener">呉キャンパス アクセス（公式）</a>。授業詳細から開くマップと同じ画像・同じ建物座標を使っています。</p>
+
               
               
             </div>
@@ -6913,7 +6942,6 @@ window.__hearingAvg = function(){ return null; };
               <button type="button" class="fb-logout-btn" id="btn-logout">ログアウト</button>
               <button type="button" class="fb-delete-btn" id="btn-acct-delete">アカウントを削除</button>
             </div>
-            <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">履修登録など正式な手続きは大学の公式システムで行ってください。</p>
             <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
             <div id="me-webver" style="text-align:center;padding:2px 0 16px;font-size:11px;color:#b9b9c2">Web #414-r74</div>
             
@@ -10151,25 +10179,35 @@ window.__loadScriptOnce = function(src){
          「東広島キャンパス内／キャンパス外」）は全部出さない。
          出すのは対象授業の「限」と「教室番号」だけ（科目名は出さない）。
          対象授業の選び方は従来どおり（授業中はその授業、それ以外は
-         次の授業。休講は対象外）。ただし表示が限＋教室だけになり曜日を
-         出さないため、対象は今日の授業に限る（明日の授業を今日のものと
-         誤認させない）。対象が無ければストリップ自体を隠す。
-         教室はグリッドのセルと同じ解決（今週の教室変更を反映し、
+         次の授業。休講は対象外）。
+         2026-12-21 21:01 康裕の追加指示で対象範囲を変更：今日の授業が
+         無くなってもストリップは消さず、時間割にある直近の次の授業
+         （次の日でも三日後でも）を常に出す。曜日は出さない（限＋教室
+         のみ、という表示ルールは不変）。時間割に今後の授業が一つも
+         無いときだけ空にし、その場合も round80 の場所確保でグリッド
+         の寸法は変わらない。
+         教室はグリッドのセルと同じ解決（対象日の教室変更を反映し、
          （教室名なし）・空欄なら限だけ出す）。geo-chip はバーから撤去
          （renderGeoChip は要素なしで無動作になる。判定・記録は不変）。 */
       function findNext(fromDay, fromMins){
-        for (var off = 0; off < 6; off++){
+        /* 探索範囲は週パターンの2周分（14ステップ）。今日の残り→
+           翌日以降を時系列順にたどり、直近の次の授業を必ず拾う。
+           次の回が休講の日は、その科目の翌週の回まで届く。
+           fromDay は月=0…土=5、日曜は仮想の 6（＝次の月曜の位置）。 */
+        for (var off = 0; off < 14; off++){
           var di = (fromDay + off) % 6;
           var wkOff = Math.floor((fromDay + off) / 6);
           for (var i = 0; i < PERIODS.length; i++){
             var p = PERIODS[i];
-            if (off === 0 && p.sm <= fromMins) continue;
+            /* 開始済みの時限を飛ばすのは「今日」のときだけ（週ずれ 0）。
+               日曜（fromDay=6）は off=0 でも対象は翌月曜なので飛ばさない */
+            if (off === 0 && wkOff === 0 && p.sm <= fromMins) continue;
             var c = courseAt(di, p.n);
             if (!c) continue;
             /* 休講（その日付の自分の登録）は「次の授業」から外す */
             var chg = effChange(c.code, dateStrForWeekday(di, wkOff));
             if (chg && chg.type === "cancel") continue;
-            return { c:c, p:p, off:off };
+            return { c:c, p:p, off:off, di:di, wkOff:wkOff };
           }
         }
         return null;
@@ -10195,14 +10233,22 @@ window.__loadScriptOnce = function(src){
         function hideStrip(){
           main.textContent = ""; main.title = ""; main.style.flex = "";
           time.textContent = ""; time.title = ""; time.style.display = "none";
-          if (strip) strip.style.display = "none";
+          /* round80: display:none で潰すとストリップの占有高（37.11px）が
+             .tt-fill（固定高 flex column）の flex:1 グリッドに流れ込み、
+             全時限セルが縦に伸びる（康裕実機 2026-12-21 20:53、授業終了後
+             の自分の時間割だけ青学サイズ化。友だちシートにはストリップが
+             無いので正常サイズ）。場所は確保したまま visibility で消し、
+             セル寸法を表示時と常に一致させる（#strip-reserve-fix）。 */
+          if (strip){ strip.style.display = ""; strip.style.visibility = "hidden"; }
           setNsTarget(null);
         }
-        function showStrip(c, period){
-          /* 教室はグリッドのセルと同じ解決：今週の教室変更を反映し
+        function showStrip(c, period, dateStr){
+          /* 教室はグリッドのセルと同じ解決：対象日の教室変更を反映し
              cellRoom で正規化する。（教室名なし）と空欄は教室なし扱いで
-             限だけ出す。科目名はツールチップにも入れない */
-          var chg = effChange(c.code, dateStrForWeekday(TODAY_IDX, 0));
+             限だけ出す。科目名はツールチップにも入れない。
+             dateStr は対象授業の実日付（未来日の授業では今日ではなく
+             その日の変更を見に行く）。省略時は今日。 */
+          var chg = effChange(c.code, dateStr || dateStrForWeekday(TODAY_IDX, 0));
           var room = cellRoom((chg && chg.type === "room") ? chg.newRoom : c.room);
           if (room === "（教室名なし）") room = "";
           main.textContent = period + "限";
@@ -10213,10 +10259,12 @@ window.__loadScriptOnce = function(src){
           time.textContent = room;
           time.title = "";
           time.style.display = room ? "" : "none";
-          if (strip) strip.style.display = "";
+          if (strip){ strip.style.display = ""; strip.style.visibility = ""; }
           setNsTarget(c);
         }
-        if (TODAY_IDX < 0){ hideStrip(); return; }
+        /* 日曜（TODAY_IDX=-1）は今日のコマが無いので、探索起点を
+           仮想の曜日位置 6（翌月曜）にして次の授業を探す */
+        var fromDay = TODAY_IDX < 0 ? 6 : TODAY_IDX;
         var d = new Date(); var mins = d.getHours() * 60 + d.getMinutes();
         var nowP = periodNow();
         if (nowP !== null){
@@ -10227,9 +10275,11 @@ window.__loadScriptOnce = function(src){
             if (!(chg0 && chg0.type === "cancel")){ showStrip(c0, nowP); return; }
           }
         }
-        var nx = findNext(TODAY_IDX, mins);
-        /* 曜日を出さない表示のため、対象は今日の授業だけにする */
-        if (nx && nx.off === 0){ showStrip(nx.c, nx.c.period); return; }
+        var nx = findNext(fromDay, mins);
+        /* 2026-12-21 21:01 康裕の指示：今日の授業が終わっても消さず、
+           次の授業（翌日以降でも）を出す。空になるのは時間割に今後の
+           授業が一つも無いときだけ */
+        if (nx){ showStrip(nx.c, nx.c.period, dateStrForWeekday(nx.di, nx.wkOff)); return; }
         hideStrip();
       }
 
@@ -12088,6 +12138,142 @@ function __splitGrading(rows){
           else st.textContent = "建物を選ぶと、マップ上で場所に枠が表示されます。";
         }
       }
+      /* ---------- マップ上の建物タップ（2026-12-31 追加） ----------
+         建物枠（.map-hl）はハイライト表示専用（pointer-events:none）で、
+         従来はチップからしか選べなかった。ステージへのタップを座標で
+         判定し、チップと同じ選択処理へ流す。当たり判定は「枠そのもの」
+         ＋「少し広げた範囲」。広げた範囲は、隣の建物の枠には入らない
+         よう、隣接枠までの空きの半分で止める（重なりは作らない）。
+         拡大表示はステージのクローンなので、個別リスナではなく
+         document への委譲で処理し、クローン側の枠表示は本体側の選択
+         結果を写して同期する。パン操作のドラッグ終端で発火する
+         クリックは、押下位置からの移動量で無視する。拡大表示内の
+         ダブルクリック（ズーム切替）と競合しないよう、拡大表示内だけ
+         少し遅らせて二度押しを打ち消す。 */
+      var MAP_TAP_EXPAND = 1.8; /* 拡張の上限（ステージ寸法に対する %ポイント） */
+      /* 枠までの距離（枠内なら 0）。当たり判定はこの距離で決める：
+         枠内は無条件、枠外は上限 % 以内で最も近い枠だけが反応する。
+         「最も近い枠」方式なので、2つの建物の拡張域が同じ点を
+         取り合うことは構造的に起きず、隣との境界は常に中点になる。 */
+      function mapTapDist(f, px, py){
+        var dx = Math.max(f.x - px, 0, px - (f.x + f.w));
+        var dy = Math.max(f.y - py, 0, py - (f.y + f.h));
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+      function mapTapPick(frames, px, py){
+        var inner = null, innerArea = Infinity, i, f;
+        /* 枠同士が重なる場所（呉の 7号館は 1号館の枠内にかかる等）では、
+           より小さい枠＝より具体的な建物を優先する。 */
+        for (i = 0; i < frames.length; i++){ f = frames[i];
+          if (px >= f.x && px <= f.x + f.w && py >= f.y && py <= f.y + f.h){
+            var area = f.w * f.h;
+            if (area < innerArea){ innerArea = area; inner = f.key; }
+          }
+        }
+        if (inner) return inner;
+        var best = null, bestD = Infinity, bestArea = Infinity;
+        for (i = 0; i < frames.length; i++){ f = frames[i];
+          var d = mapTapDist(f, px, py);
+          if (d > MAP_TAP_EXPAND) continue;
+          var a = f.w * f.h;
+          if (d < bestD - 1e-9 || (Math.abs(d - bestD) <= 1e-9 && a < bestArea)){
+            bestD = d; bestArea = a; best = f.key;
+          }
+        }
+        return best;
+      }
+      function mapStageFrames(stage){
+        var out = [];
+        stage.querySelectorAll(".map-hl").forEach(function(g){
+          var key = g.getAttribute("data-mbldg") || g.getAttribute("data-bldg");
+          var f = { key: key, x: parseFloat(g.style.left), y: parseFloat(g.style.top),
+                    w: parseFloat(g.style.width), h: parseFloat(g.style.height) };
+          if (key && isFinite(f.x) && isFinite(f.y) && isFinite(f.w) && isFinite(f.h)) out.push(f);
+        });
+        return out;
+      }
+      function syncMapCloneHits(srcStage, cloneStage){
+        if (!srcStage || !cloneStage || srcStage === cloneStage) return;
+        var hits = {};
+        srcStage.querySelectorAll(".map-hl").forEach(function(g){
+          if (g.classList.contains("hit")) hits[g.getAttribute("data-mbldg") || g.getAttribute("data-bldg")] = 1;
+        });
+        cloneStage.querySelectorAll(".map-hl").forEach(function(g){
+          g.classList.toggle("hit", !!hits[g.getAttribute("data-mbldg") || g.getAttribute("data-bldg")]);
+        });
+      }
+      function mapTapActivate(stage, key){
+        if (!stage || !key) return;
+        var inTabFull = !!stage.closest("#tabmap-full");
+        var inMapFull = !!stage.closest("#map-full");
+        var isKU = !!stage.querySelector(".map-hl[data-mbldg]");
+        var i;
+        if (stage.id === "tabmap-stage" || stage.id === "tabmap-stage-mejiro" || inTabFull){
+          if (isKU){
+            setTabMejiroBldg(key);
+            if (inTabFull) syncMapCloneHits(document.getElementById("tabmap-stage-mejiro"), stage);
+          } else {
+            for (i = 0; i < TAB_BLDGS.length; i++){
+              if (TAB_BLDGS[i][0] === key){
+                var id = "b" + i;
+                if (tabMapSelId === id) clearTabMapSelection();
+                else applyTabMapSelection(id, [key], TAB_BLDGS[i][1], TAB_BLDGS[i][2], false);
+                break;
+              }
+            }
+            if (inTabFull) syncMapCloneHits(document.getElementById("tabmap-stage"), stage);
+          }
+          return;
+        }
+        /* 授業詳細シート側のステージ */
+        if (isKU){
+          setMejiroBldg(key);
+          if (inMapFull) syncMapCloneHits(document.getElementById("map-stage-mejiro"), stage);
+        } else {
+          var done = false;
+          if (mapCtx && mapCtx.rooms){
+            for (i = 0; i < mapCtx.rooms.length; i++){
+              if (mapCtx.rooms[i].key === key){ setMapTarget(mapCtx.rooms[i].token); done = true; break; }
+            }
+          }
+          if (!done){
+            document.querySelectorAll("#map-stage .map-hl").forEach(function(g){
+              g.classList.toggle("hit", g.getAttribute("data-bldg") === key);
+            });
+            var rt = document.getElementById("map-target-room");
+            for (i = 0; i < TAB_BLDGS.length; i++){
+              if (TAB_BLDGS[i][0] === key){ if (rt) rt.textContent = TAB_BLDGS[i][1]; break; }
+            }
+          }
+          if (inMapFull) syncMapCloneHits(document.getElementById("map-stage"), stage);
+        }
+      }
+      var __mapTapDown = null, __mapTapPending = null, __mapTapTimer = null;
+      document.addEventListener("pointerdown", function(e){
+        var st = (e.target && e.target.closest) ? e.target.closest(".map-stage") : null;
+        __mapTapDown = st ? { x: e.clientX, y: e.clientY } : null;
+      }, true);
+      document.addEventListener("click", function(e){
+        var st = (e.target && e.target.closest) ? e.target.closest(".map-stage") : null;
+        if (!st) return;
+        if (__mapTapDown && (Math.abs(e.clientX - __mapTapDown.x) > 10 || Math.abs(e.clientY - __mapTapDown.y) > 10)) return;
+        var r = st.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var key = mapTapPick(mapStageFrames(st),
+          (e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+        if (!key) return;
+        var inFull = !!st.closest("#tabmap-full, #map-full");
+        if (!inFull){ mapTapActivate(st, key); return; }
+        /* 拡大表示内：ダブルクリックのズーム切替と競合させない */
+        if (__mapTapPending && __mapTapPending.stage === st && Date.now() - __mapTapPending.t < 350){
+          clearTimeout(__mapTapTimer); __mapTapPending = null; return;
+        }
+        __mapTapPending = { stage: st, key: key, t: Date.now() };
+        __mapTapTimer = setTimeout(function(){
+          var p = __mapTapPending; __mapTapPending = null;
+          if (p) mapTapActivate(p.stage, p.key);
+        }, 260);
+      });
       /* tab full-screen zoom — same pattern as the sheet's openMapFull,
          with its own overlay (the sheet's overlay lives inside the closed
          sheet, so the tab needs its own) */
@@ -19462,6 +19648,7 @@ function __splitGrading(rows){
       function __repArr(dst, src){ dst.length = 0; Array.prototype.push.apply(dst, src); }
       function __repObj(dst, src){ Object.keys(dst).forEach(function(k){ delete dst[k]; }); Object.keys(src).forEach(function(k){ dst[k] = src[k]; }); }
       function __persistRestore(){
+        if (typeof window.__ttBootFsKey === "undefined") { try { window.__ttBootFsKey = __fsKey(); } catch (e) { window.__ttBootFsKey = null; } }
         var d = null;
         try { var raw = localStorage.getItem(__fsKey()); if (raw) d = JSON.parse(raw); } catch (e) {}
         if (!d || d.v !== 1) { __save(); return; }
@@ -22723,9 +22910,23 @@ const loginBtn = el("btn-google-login");
   if (window.__ttBootHold && typeof window.__ensureLight === 'function') {
     try { window.__ensureLight().catch(function(){}); } catch (e) {}
   }
+  /* 起動高速化（2026-12-31、上智 round76 移植）：端末内 fullstate
+     （uid マーカーのアカウント分）が完全で、本編の初回描画がその
+     科目セルを既に描いているなら、その描画はスナップショットと
+     同等の確度があるとして、プル＋カタログ到着を待たずに
+     スプラッシュを解除する。従来はスナップショットが無い／版数
+     不一致の起動がすべてこの経路に落ち、実機で約3.5〜4秒
+     スプラッシュが保持されていた。ゲスト（マーカー無し）では
+     __ttLocalStateOk が立たないため従来どおり。 */
+  function gridDrawn(){
+    try {
+      var g = document.getElementById('tt-grid');
+      return !!(g && g.querySelector('.cell.course'));
+    } catch (e) { return false; }
+  }
   var iv = setInterval(function() {
     var ready = window.__ttBootHold
-      ? ((window.__syncPullDone === true && window.__lightMerged) || window.__fbAccount === null || Date.now() - t0 > 3500)
+      ? ((window.__syncPullDone === true && window.__lightMerged) || window.__fbAccount === null || Date.now() - t0 > 3500 || (window.__ttLocalStateOk && window.__ttBootFsKey && window.__ttBootFsKey !== "hiroshima-kokusai-mikata-fullstate-v1" && gridDrawn()))
       : (typeof window.__fbAccount !== 'undefined' || Date.now() - t0 > 1200);
     if (ready){
       clearInterval(iv);
